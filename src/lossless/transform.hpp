@@ -11,6 +11,7 @@
 //   kSubGR   G, R-G, B-(R+G)/2
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 #include <vector>
 

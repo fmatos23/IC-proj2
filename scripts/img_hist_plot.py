@@ -4,7 +4,8 @@
 Reads <prefix>_hist.csv, <prefix>_diff.csv and <prefix>_stats.csv and writes
 <prefix>_hist.png with one row per channel and three columns: sample values,
 horizontal differences and vertical differences. Entropies go in the titles.
-The difference plots hide the outer 0.1% of the mass (the entropies printed by
+The difference plots hide the outer 0.1% of the mass (1% on both value and
+difference plots for alphabets > 1024 values, e.g. 16 bpp) (the entropies printed by
 img_hist always use the full histograms).
 """
 import argparse
@@ -81,13 +82,22 @@ def main():
     _, stats = load_csv(a.prefix + "_stats.csv")
     channels = stats["channel"]
 
+    # Wide alphabets (16 bpp) have long sparse tails that squash the plot into a
+    # spike, so zoom onto the central 99% of the mass. 8-bit plots show the full
+    # value range and drop only the outer 0.1% of the differences.
+    wide = len(hist["value"]) > 1024
+    keep_v, keep_d = (0.99, 0.99) if wide else (1.0, 0.999)
+
     fig, axes = plt.subplots(len(channels), 3, figsize=(12, 2.8 * len(channels)), squeeze=False)
     for i, ch in enumerate(channels):
         color = CHANNEL_COLORS.get(ch, "#4a4a4a")
         H, Hh, Hv = stats["H"][i], stats["H_hdiff"][i], stats["H_vdiff"][i]
-        draw(axes[i][0], hist["value"], hist[ch], color, f"{ch}: values   H = {H:.3f} bits")
-        draw(axes[i][1], diff["diff"], diff[ch + "_h"], color, f"{ch}: horizontal diff   H = {Hh:.3f} bits", 0.999)
-        draw(axes[i][2], diff["diff"], diff[ch + "_v"], color, f"{ch}: vertical diff   H = {Hv:.3f} bits", 0.999)
+        draw(axes[i][0], hist["value"], hist[ch], color, f"{ch}: values   H = {H:.3f} bits", keep_v)
+        draw(axes[i][1], diff["diff"], diff[ch + "_h"], color, f"{ch}: horizontal diff   H = {Hh:.3f} bits", keep_d)
+        draw(axes[i][2], diff["diff"], diff[ch + "_v"], color, f"{ch}: vertical diff   H = {Hv:.3f} bits", keep_d)
+        if wide:
+            for ax in axes[i]:
+                ax.set_xlabel("zoom: central 99% of the samples", fontsize=7, color="#666666")
     for i in range(len(channels)):
         axes[i][0].set_ylabel("count", fontsize=8)
     if a.title:
