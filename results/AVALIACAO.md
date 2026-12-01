@@ -168,6 +168,8 @@ modelo também nos bits de classe (+0,15% de ganho por ~10% de tempo).
 
 ## 4d. Benchmark final no PC do Duarte (imagens da cadeira)
 
+> Medido **antes** da alteração da secção 4e (correção entre canais desligada); a repetir no PC.
+
 `results/sota_pc-do-duarte.md`: AMD Ryzen 7 6800H (16 threads), Ubuntu 24.04, cjxl 0.7.0, CharLS 2.4.2.
 598 medições, todas sem perdas.
 
@@ -188,6 +190,59 @@ modelo também nos bits de classe (+0,15% de ganho por ~10% de tempo).
   com 5–20× menos memória; mas **descodificamos 2,3× mais devagar do que o e7** (PPM: 1,55 contra
   3,88 Mpix/s) e 5× mais devagar do que o JPEG-LS. Com 16 faixas a descodificação passa à frente
   do JPEG-XL (18,8 Mpix/s), mas perde ~2 pontos de compressão e só ajuda se contarem tempo real.
+
+## 4e. Revisão de todas as peças (ablação) e correção entre canais desligada
+
+Ao explicar o codec, medi a "correção entre canais" (somar aos canais 1–2 uma fração aprendida do
+erro do canal 0) e descobri que **piorava** a compressão: tinha sido útil no início, mas ficou
+redundante (e prejudicial) quando entraram os preditores entre canais, as entradas entre canais
+dos NLMS e o erro do canal 0 nos contextos. Também anulava os contextos da parte decimal da
+previsão sempre que alterava a previsão. Foi **removida do código**.
+
+Para ver se havia mais peças assim, refiz a ablação de todas, com o codec completo
+(`scripts/ablation.py`, `results/ablation_dev.csv` e `ablation_check.csv`): cada peça desligada
+sozinha, primeiro nos conjuntos de desenvolvimento (cadeira sem Kodak, sintéticas dev) e depois
+nos de verificação (separado, JPEG, sintéticas teste, médicas 16 bits, cor 16 bits). Variação do
+bpp médio ao **desligar** cada peça (positivo = a peça ajuda):
+
+| Peça desligada | cadeira | sint. dev | separado | JPEG | sint. teste | méd. 16 | cor 16 |
+|---|---|---|---|---|---|---|---|
+| NLMS rápido | +0,27% | +1,99% | +0,52% | +0,85% | +1,69% | +0,31% | +0,56% |
+| NLMS lento | +0,24% | +1,30% | +0,43% | +0,79% | +1,28% | +0,35% | +0,59% |
+| preditor 2N−NN | +0,03% | +0,09% | +0,46% | +0,34% | +0,07% | +0,57% | +0,30% |
+| preditor N | +0,14% | −0,33% | +0,40% | +0,21% | −0,04% | +0,36% | +0,02% |
+| preditor W | +0,04% | −0,38% | +0,20% | +0,46% | −0,24% | 0,00% | 0,00% |
+| preditor W+NE−N | +0,05% | −0,42% | +0,32% | +0,33% | −0,29% | −0,01% | +0,07% |
+| preditor W+N−NW | −0,02% | −1,13% | −0,02% | +0,14% | −0,62% | +0,13% | +0,10% |
+| preditores entre canais (W / N) | +0,12 / +0,23% | +0,98 / +1,25% | −0,04 / +0,01% | +0,15 / −0,02% | +0,41 / +0,58% | — | −0,06 / −0,11% |
+| cascata (NLMS dos erros) | +0,27% | −1,13% | +0,26% | +0,35% | −1,62% | +0,95% | +0,73% |
+| mistura de modelos | +0,56% | +2,10% | +1,00% | +1,71% | +2,09% | +0,49% | +0,44% |
+| modelo de textura (gradientes) | +0,19% | +1,10% | +0,32% | +0,95% | +1,14% | +0,14% | +0,07% |
+| parte decimal no contexto do sinal | +0,05% | +3,24% | +0,75% | +1,17% | +3,60% | +0,14% | −0,01% |
+| parte decimal no contexto do zero | +0,01% | +0,48% | +0,07% | +0,26% | +0,47% | +0,01% | 0,00% |
+| atividade com 2 níveis por oitava | +0,13% | −0,01% | +0,14% | +0,10% | −0,03% | +0,02% | −0,01% |
+| modelo de repetição | +0,03% | +11,90% | 0,00% | 0,00% | +16,24% | 0,00% | 0,00% |
+| **correção entre canais ligada** (antigo) | **+0,23%** | **+9,69%** | **+0,86%** | **+2,28%** | **+6,93%** | 0,00% | **−0,29%** |
+
+Conclusão: só a correção entre canais prejudicava de forma consistente. As outras peças ajudam na
+maioria dos conjuntos; as que têm sinais mistos (W+N−NW, cascata) ajudam nas fotografias e
+prejudicam nas sintéticas, e ficaram (as fotografias são o caso principal).
+
+Efeito de desligar a correção entre canais (bpp médio, nosso codec):
+
+| Conjunto | antes | agora | JPEG-XL e9 | JPEG-XL e7 |
+|---|---|---|---|---|
+| Cadeira (46) | 5,753 | 5,744 (−0,2%) | 6,171 | 6,514 |
+| Separado (27), vs JPEG-LS | −26,9% | **−27,5%** | −27,5% | −26,0% |
+| Sintéticas teste (15) | 1,685 | 1,576 (−6,5%) | 1,495 | 1,702 |
+| Vindas de JPEG (8) | 6,171 | 6,033 (−2,2%) | 5,966 | 6,117 |
+| Fotografias grandes (3) | 7,102 | 6,980 (−1,7%) | 6,788 | 7,054 |
+| Médicas 16 bits (5) | 4,027 | 4,027 | 4,141 | 4,189 |
+| Cor 16 bits (4) | 25,638 | 25,712 (+0,3%) | 27,191 | 27,326 |
+
+No conjunto separado passamos a empatar com o e9 (−27,5% os dois). Nota de honestidade: esta
+alteração foi decidida já depois de ver todos os conjuntos, incluindo os de verificação; mas a
+direção é a mesma em todos menos um (cor 16 bits, +0,3%), por isso não é um ajuste a um conjunto.
 
 ## 5. O que isto quer dizer para a avaliação
 

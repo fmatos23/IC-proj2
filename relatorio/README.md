@@ -312,4 +312,10 @@ Para cada utilização relevante, responder às perguntas do enunciado: *Qual er
 - **Tentativas:** 5 ideias medidas; 1 ficou (3.º modelo com contexto de gradientes para o zero e o sinal). A primeira versão era 20% mais lenta a descodificar por um ganho de 0,15% a mais: reduzida.
 - **Resultado honesto:** −0,8% nas imagens de teste vindas de JPEG, −0,1 a −0,4% nas outras, ~5–10% mais lento a descodificar. A distância ao JPEG-XL e9 nestas imagens passou de ~4% para ~3%; não foi eliminada.
 
+**Registo (Parte II, revisão final: ablação e correção entre canais):**
+- **Como surgiu:** ao pedir à IA que explicasse a correção entre canais, ela mediu o efeito em vez de só a descrever, e viu que a peça piorava a compressão (até −9,5% ao desligá-la nas sintéticas).
+- **Erro reconhecido:** a peça tinha sido validada no início e nunca voltou a ser medida depois de entrarem peças que a tornaram redundante. Lição para o relatório: refazer a ablação com o sistema completo.
+- **O que se fez:** ablação de 24 configurações em 7 conjuntos (`scripts/ablation.py`); só esta peça prejudicava de forma consistente. Removida do código (os ficheiros comprimidos ficaram byte a byte iguais aos de antes da remoção, com ela desligada); 149 testes continuam a passar.
+- **Resultado:** conjunto separado −26,9% → −27,5% vs JPEG-LS (empate com o JPEG-XL e9); sintéticas −6,5%; JPEG −2,2%; cor 16 bits +0,3%.
+
 > Dica: ir acrescentando aqui uma entrada por cada sessão de trabalho com IA. No fim, o relatório 2 escreve-se quase sozinho.

@@ -85,8 +85,7 @@ void codeBytes(Coder& c, uint8_t* data, size_t n) {
 // channels 1 and 2, two "same gradient as the previous channel" predictors),
 // with weights inversely proportional to the errors each one made at the
 // neighbouring positions (W, N, NW, NE). The blend has 3 fractional bits; a
-// second-stage NLMS on the neighbouring residuals corrects it and, for
-// channels 1 and 2, an adaptive fraction of the channel-0 error is added.
+// second-stage NLMS on the neighbouring residuals corrects it.
 // (pk[2], pk[4], pk[7] and the bias correction are kept for experiments but
 // disabled: they stopped helping once the NLMS predictors were added.)
 //
@@ -102,8 +101,6 @@ void codeBytes(Coder& c, uint8_t* data, size_t n) {
 struct Tune {
     int wErr = 1;       // weight of neighbouring residuals in the context metric
     int wCross = 1;     // weight of channel 0 residual in the context of channels 1, 2
-    int icp = 1;        // inter-channel prediction on/off
-    int icpDecay = 12;  // memory of the adaptive inter-channel weight (2^-decay)
     int ctxShift = 0;   // extra right shift of the context metric
     int predMask = 0xF6B;  // predictors used in the blend (bit k = predictor k); 5 and 11 did not help
     int signFrac = 1;
@@ -150,8 +147,6 @@ Tune loadTune() {
                 int v = static_cast<int>(std::strtol(kv.c_str() + eq + 1, nullptr, 0));
                 if (k == "wErr") t.wErr = v;
                 else if (k == "wCross") t.wCross = v;
-                else if (k == "icp") t.icp = v;
-                else if (k == "icpDecay") t.icpDecay = v;
                 else if (k == "ctxShift") t.ctxShift = v;
                 else if (k == "predMask") t.predMask = v;
                 else if (k == "blendPow") t.blendPow = v;
@@ -216,21 +211,6 @@ struct Planes {
     int profile = 0;            // 0 default, 1 fast
     int match = 1;              // match model on (chosen per image by the encoder)
     std::vector<int32_t> v;  // interleaved, W * H * C
-};
-
-// Adaptive least-squares weight (fixed point, 8 fractional bits) of the
-// channel-0 prediction error when predicting another channel.
-struct CrossWeight {
-    int64_t num = 0, den = 0;
-    int weight() const {
-        if (den <= 0) return 0;
-        int64_t w = (num * 256) / den;
-        return static_cast<int>(w < -512 ? -512 : (w > 512 ? 512 : w));
-    }
-    void update(int d0, int d, int decay) {
-        num += static_cast<int64_t>(d0) * d - (num >> decay);
-        den += static_cast<int64_t>(d0) * d0 - (den >> decay);
-    }
 };
 
 // Bias correction (as in JPEG-LS / CALIC): the mean prediction error is
@@ -474,7 +454,6 @@ void codeSamples(Coder& c, Planes& pl, std::vector<double>* chanBits, int r0 = 0
         models.emplace_back(half[ch], tp.mix != 0, nT, tp.texSign != 0);
         missModels.emplace_back(half[ch], tp.mix != 0, nT, tp.texSign != 0);
     }
-    CrossWeight cross[3];
     LMSPair lms[3];
     const bool lmsOn1 = (tp.predMask >> 5) & 1, lmsOn2 = (tp.predMask >> 11) & 1, lmsAny = lmsOn1 || lmsOn2;
     ResidualLMS resLms[3];
@@ -518,7 +497,7 @@ void codeSamples(Coder& c, Planes& pl, std::vector<double>* chanBits, int r0 = 0
             up2 = r > 1 ? cur - 2 * stride : up;
         }
         for (int x = 0; x < W; ++x) {
-            int d0 = 0, e0 = 0;  // channel 0: spatial prediction error, coded residual
+            int e0 = 0;  // channel 0: coded residual
             bool hit = false, missed = false;
             int matchOrder = -1, matchCount = 0;
             int32_t matchPred[3] = {0, 0, 0};
@@ -705,11 +684,7 @@ void codeSamples(Coder& c, Planes& pl, std::vector<double>* chanBits, int r0 = 0
                     pred8 += static_cast<int>(casc);
                 }
 
-                int predS = (pred8 + (1 << (kFP - 1))) >> kFP;
-                if (predS < pl.lo[ch]) predS = pl.lo[ch];
-                if (predS > pl.hi[ch]) predS = pl.hi[ch];
-                int pred = predS;
-                if (ch > 0 && tp.icp) pred += (cross[ch].weight() * d0) >> 8;
+                int pred = (pred8 + (1 << (kFP - 1))) >> kFP;
                 if (pred < pl.lo[ch]) pred = pl.lo[ch];
                 if (pred > pl.hi[ch]) pred = pl.hi[ch];
 
@@ -730,14 +705,13 @@ void codeSamples(Coder& c, Planes& pl, std::vector<double>* chanBits, int r0 = 0
                 }
                 q = std::min(q, ResidualModel::kActivityCtx - 1);
                 int zctx = (reW == 0) + (reN == 0);
-                // sign context: signs of the neighbouring residuals and, when the
-                // inter-channel correction is not applied, where the exact (fixed-point)
-                // prediction falls relative to the rounded one
-                const int frac = pred8 - (predS << kFP);
-                const int fb = (pred != predS || !tp.signFrac) ? 1 : (frac < 0 ? 0 : (frac > 0 ? 2 : 1));
+                // sign context: signs of the neighbouring residuals and where the exact
+                // (fixed-point) prediction falls relative to the rounded one
+                const int frac = pred8 - (pred << kFP);
+                const int fb = !tp.signFrac ? 1 : (frac < 0 ? 0 : (frac > 0 ? 2 : 1));
                 const int sctx = 9 * fb + 3 * ((reW > 0) - (reW < 0) + 1) + ((reN > 0) - (reN < 0) + 1);
                 if (tp.zeroFrac) {  // a prediction halfway between two values is rarely exact
-                    const int af = pred != predS ? 0 : std::abs(frac);
+                    const int af = std::abs(frac);
                     zctx = zctx * 3 + (af <= 1 ? 0 : af <= 2 ? 1 : 2);
                 }
 
@@ -794,13 +768,7 @@ void codeSamples(Coder& c, Planes& pl, std::vector<double>* chanBits, int r0 = 0
                 if (lmsAny)
                     lms[ch].update(lu, static_cast<int64_t>(x8) - pk[5], static_cast<int64_t>(x8) - pk[11], tp.lmsMu,
                                    tp.lmsMu2, lmsOn1, lmsOn2);
-                const int dS = cur[i] - predS;  // spatial prediction error
-                if (ch == 0) {
-                    d0 = dS;
-                    e0 = e;
-                } else if (tp.icp) {
-                    cross[ch].update(d0, dS, tp.icpDecay);
-                }
+                if (ch == 0) e0 = e;
             }
             if (match) {
                 const int32_t* pxv = &cur[static_cast<size_t>(x) * C];

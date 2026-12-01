@@ -141,8 +141,7 @@ How it works:
   channels at the same pixel; fast and slow learning rates) and, for channels
   1–2, two "same gradient as the previous channel" predictors. A second-stage
   NLMS predicts the remaining error from the neighbouring residuals (it
-  replaced the JPEG-LS-style bias correction, which then hurt). For channels
-  1–2 an adaptive fraction of the channel-0 error is also added. The residual
+  replaced the JPEG-LS-style bias correction, which then hurt). The residual
   is reduced modulo the sample range.
 - **Entropy coding:** the residual is binarised (zero flag, sign, magnitude
   class in unary, mantissa bits); each decision is coded by a binary adaptive
