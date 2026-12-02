@@ -17,4 +17,4 @@ Claude outputs/
 # Temporary files from tests / experiments
 *.c.tmp
 /tmp/
-*.icl
+*.iclbench.log
