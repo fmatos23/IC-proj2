@@ -168,28 +168,35 @@ modelo também nos bits de classe (+0,15% de ganho por ~10% de tempo).
 
 ## 4d. Benchmark final no PC do Duarte (imagens da cadeira)
 
-> Medido **antes** da alteração da secção 4e (correção entre canais desligada); a repetir no PC.
-
 `results/sota_pc-do-duarte.md`: AMD Ryzen 7 6800H (16 threads), Ubuntu 24.04, cjxl 0.7.0, CharLS 2.4.2.
-598 medições, todas sem perdas.
+Versão final do codec (com a alteração da secção 4e). 598 medições, todas sem perdas.
 
-- **bpp:** iguais aos da VM em todos os codecs de uma thread (o codec é determinístico). Diferem só
-  o `ours-mt` (usa 16 faixas, uma por thread) e o PNG, por milésimas (outra versão do `pnmtopng`).
+- **bpp:** iguais, imagem a imagem, aos medidos na VM em todos os codecs de uma thread (o codec é
+  determinístico). Diferem só o `ours-mt` (usa 16 faixas, uma por thread) e o PNG, por milésimas.
+- **bpp médio por grupo:**
+
+| Grupo | nosso | JPEG-XL e9 | JPEG-XL e7 | JPEG-LS | PNG |
+|---|---|---|---|---|---|
+| PGM 8 bits (7) | **3,616** | 3,647 | 3,718 | 3,883 | 4,238 |
+| PPM 24 bits (12) | **11,597** | 11,747 | 12,199 | 13,938 | 13,998 |
+| Kodak 256 cores (23) | **3,132** | 3,899 | 4,301 | 12,848 | 4,630 |
+| RAW 16 bits (4) | 6,925 | **6,924** | 7,079 | 7,254 | 8,744 |
+
 - **Resultado global (46 imagens), média geométrica face ao JPEG-LS:**
 
 | Codec | vs JPEG-LS | vitórias | cod. Mpix/s | desc. Mpix/s | memória máx. cod./desc. (MB) |
 |---|---|---|---|---|---|
-| **nosso** | **−54,4%** | 35/46 | 1,68 | 3,32 | 35 / 28 |
-| nosso `-fast` | −54,0% | | 2,31 | 4,55 | 36 / 28 |
-| nosso `-t 16` | −52,2% | | 2,87 | 18,83 | 137 / 135 |
-| JPEG-XL e7 | −45,3% | 0/46 | 1,11 | 7,69 | 694 / 156 |
-| JPEG-XL e9 | −48,8% | 10/46 | 0,08 | 7,92 | 719 / 156 |
-| JPEG-LS | 0% | 0/46 | 13,87 | 17,98 | 56 / 46 |
+| **nosso** | **−54,4%** | **36/46** | 1,74 | 3,40 | 35 / 28 |
+| nosso `-fast` | −54,0% | | 2,37 | 4,69 | 36 / 28 |
+| nosso `-t 16` | −52,2% | | 2,99 | 20,23 | 136 / 134 |
+| JPEG-XL e7 | −45,3% | 0/46 | 1,16 | 7,83 | 694 / 156 |
+| JPEG-XL e9 | −48,8% | 9/46 | 0,08 | 8,01 | 719 / 157 |
+| JPEG-LS | 0% | 0/46 | 14,06 | 18,41 | 56 / 45 |
 
 - **Honestamente:** comprimimos mais do que todos e codificamos mais depressa do que o JPEG-XL e7,
-  com 5–20× menos memória; mas **descodificamos 2,3× mais devagar do que o e7** (PPM: 1,55 contra
-  3,88 Mpix/s) e 5× mais devagar do que o JPEG-LS. Com 16 faixas a descodificação passa à frente
-  do JPEG-XL (18,8 Mpix/s), mas perde ~2 pontos de compressão e só ajuda se contarem tempo real.
+  com 5–20× menos memória; mas **descodificamos 2,3× mais devagar do que o e7** (PPM: 1,61 contra
+  3,94 Mpix/s) e 5,4× mais devagar do que o JPEG-LS. Com 16 faixas a descodificação passa à frente
+  do JPEG-XL (20,2 Mpix/s), mas perde ~2 pontos de compressão e só ajuda se contarem tempo real.
 
 ## 4e. Revisão de todas as peças (ablação) e correção entre canais desligada
 
