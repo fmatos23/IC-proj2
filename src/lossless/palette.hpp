@@ -52,8 +52,8 @@ private:
     Mixer mixer_;
 };
 
-// Codes rows r0 .. r1-1 of an index image (values < K), as an independent
-// stripe (nothing above r0 is used). The encoder gets each row with
+// Codes rows r0 .. r1-1 of an index image (values < K); nothing above r0 is
+// used (the encoder codes a sample of the rows this way). The encoder gets each row with
 // fill(row, dst); the decoder hands each decoded row to emit(row, src). Only
 // two rows are kept in memory.
 template <class Coder, class Fill, class Emit>

@@ -1,6 +1,6 @@
 CXX      ?= g++
 CXXFLAGS ?= -std=c++17 -O3 -Wall -Wextra -pedantic
-LDFLAGS  ?= -pthread
+LDFLAGS  ?=
 BIN      := bin
 OBJ      := build
 

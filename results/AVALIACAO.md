@@ -168,6 +168,8 @@ modelo também nos bits de classe (+0,15% de ganho por ~10% de tempo).
 
 ## 4d. Benchmark final no PC do Duarte (imagens da cadeira)
 
+> Medido **antes** da simplificação da secção 4f; a repetir no PC.
+
 `results/sota_pc-do-duarte.md`: AMD Ryzen 7 6800H (16 threads), Ubuntu 24.04, cjxl 0.7.0, CharLS 2.4.2.
 Versão final do codec (com a alteração da secção 4e). 598 medições, todas sem perdas.
 
@@ -250,6 +252,53 @@ Efeito de desligar a correção entre canais (bpp médio, nosso codec):
 No conjunto separado passamos a empatar com o e9 (−27,5% os dois). Nota de honestidade: esta
 alteração foi decidida já depois de ver todos os conjuntos, incluindo os de verificação; mas a
 direção é a mesma em todos menos um (cor 16 bits, +0,3%), por isso não é um ajuste a um conjunto.
+
+## 4f. Simplificação: ganho de cada peça vs. dificuldade de a entender
+
+Para cada peça mediu-se o que ela ganha (bits em 8 conjuntos; tempo e memória num subconjunto
+fixo de 10 imagens) e avaliou-se quão difícil é de entender (1 a 5). Regra: cortar o que é
+difícil e ganha pouco. Ficaram as peças com ganho claro: os 5 preditores fixos e a mistura pelos
+erros, os 2 NLMS, os preditores entre canais, a cascata, a mistura de 2 modelos, a mantissa com
+contexto, o lado do arredondamento no contexto do sinal, a escala de valores, o empacotamento, a
+paleta, a escolha da transformada de cor, o modelo de repetição, o CRC e o modo bytes.
+
+**Cortado** (removido do código):
+- código de experiências: o mecanismo `IC_TUNE` com ~25 parâmetros, as variáveis de ambiente,
+  a correção de viés, 3 preditores desligados (incluindo o MED), as transformadas YCoCg-R e
+  G,R−G,B−(R+G)/2, os modos alternativos dos contextos (ganho 0);
+- escala dos gradientes (`gshift`) (ganho 0);
+- erro do canal 0 e desacordo dos preditores no contexto de atividade; atividade com 2 níveis
+  por oitava (passa a 1) (ganho ≤ 0,14% cada);
+- contador com duas velocidades (passa a uma: começa como média simples e estabiliza em 1/256);
+- parte decimal da previsão no contexto do zero (fica só no do sinal);
+- 2.º candidato e modelos de falha do modelo de repetição;
+- 3.º modelo de contexto (gradientes com sinal, "modelo T");
+- perfis `-fast`/`-fastest` e faixas em paralelo `-t n`.
+
+Verificação: o codec cortado dá ficheiros **exatamente 10 bytes mais pequenos** (os campos de
+cabeçalho removidos) do que a versão anterior com essas peças desligadas, em 73 ficheiros de
+todos os tipos — o resto do ficheiro comprimido é idêntico. 126 testes passam (saíram os 23 dos
+perfis e das faixas).
+
+| bpp médio (nosso) | antes | depois | JPEG-XL e9 | JPEG-XL e7 |
+|---|---|---|---|---|
+| Cadeira (46), vs JPEG-LS | −54,4% | −54,2% | −48,8% | −45,3% |
+| Separado (27), vs JPEG-LS | −27,5% | −27,0% | −27,5% | −26,0% |
+| Sintéticas teste (15) | 1,576 | 1,618 (+2,7%) | 1,495 | 1,702 |
+| Vindas de JPEG (8) | 6,033 | 6,110 (+1,3%) | 5,966 | 6,117 |
+| Fotografias grandes (3) | 6,980 | 7,079 (+1,4%) | 6,788 | 7,054 |
+| Médicas 16 bits (5) | 4,027 | 4,031 (+0,1%) | 4,141 | 4,189 |
+| Cor 16 bits (4) | 25,712 | 25,683 (−0,1%) | 27,191 | 27,326 |
+
+| Subconjunto de 10 imagens (mesma máquina, seguidas) | antes | depois |
+|---|---|---|
+| Tempo de CPU de codificação | 6,1 s | **3,7 s (−40%)** |
+| Tempo de CPU de descodificação | 3,2 s | **2,1 s (−34%)** |
+| Memória máxima | 24 MB | **15 MB** |
+
+Resumo honesto: comprime 0,3–2,7% pior (mais nas sintéticas e nas vindas de JPEG), codifica 40%
+e descodifica 34% mais depressa, gasta menos memória e tem muito menos para explicar. No conjunto
+separado passa de empate com o JPEG-XL e9 para 0,5 pontos atrás dele (continua à frente do e7).
 
 ## 5. O que isto quer dizer para a avaliação
 

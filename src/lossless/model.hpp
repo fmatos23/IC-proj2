@@ -9,27 +9,23 @@
 
 namespace ic {
 
-// Adaptive probability of a binary event. Two estimates are kept, one that
-// adapts quickly and one slowly, and their average is used: this follows
-// local changes in the statistics without being too noisy in stable regions.
-// The slow estimate starts as a plain average of the bits seen (learning rate
-// 1/(n+1.5) after n bits) and settles to the rate 1/(kLimit+1.5), so that rarely
-// used contexts learn fast.
+// Adaptive probability of a binary event (a "counter"). It starts as a plain
+// average of the bits seen (learning rate 1/(n+1.5) after n bits) and settles
+// to the rate 1/(kLimit+1.5) ~ 1/256, so that rarely used contexts learn fast
+// and the recent bits count more than the old ones.
 struct BitModel {
-    uint16_t fast = kProbOne / 2;
-    uint16_t slow = kProbOne / 2;
-    uint8_t n = 0;
+    uint16_t p = kProbOne / 2;  // probability of a 0, 16 bits
+    uint8_t n = 0;              // bits seen (up to kLimit)
 
     uint32_t p0() const {
-        uint32_t p = (static_cast<uint32_t>(fast) + slow) >> 1;
-        if (p < 32) p = 32;
-        if (p > kProbOne - 32) p = kProbOne - 32;
-        return p;
+        uint32_t q = p;
+        if (q < 32) q = 32;
+        if (q > kProbOne - 32) q = kProbOne - 32;
+        return q;
     }
     void update(int bit) {
         const int32_t target = bit ? 0 : static_cast<int32_t>(kProbOne - 1);
-        fast = static_cast<uint16_t>(fast + ((target - fast) >> kFastRate));
-        slow = static_cast<uint16_t>(slow + (((target - slow) * recip(n)) >> 16));
+        p = static_cast<uint16_t>(p + (((target - p) * recip(n)) >> 16));
         if (n < kLimit) ++n;
     }
     static int32_t recip(int n) { return kRecipTable[n]; }
@@ -41,7 +37,6 @@ struct BitModel {
         int32_t operator[](int i) const { return t[i]; }
     };
     static const RecipTable kRecipTable;
-    static constexpr int kFastRate = 5;
     static constexpr int kLimit = 254;  // 1/(254+1.5) ~ 2^-8
 };
 
@@ -153,38 +148,26 @@ inline int bitLength(uint32_t v) { return v ? 32 - __builtin_clz(v) : 0; }
 // contexts (qa: local activity and recent residuals, with the zero pattern of
 // the neighbouring residuals; qb: a second, independent measure of the
 // expected error), mixed by logistic mixing; the sign depends on the signs of
-// the neighbouring residuals.
+// the neighbouring residuals and on the side to which the prediction was rounded.
 class ResidualModel {
 public:
-    static constexpr int kActivityCtx = 36;
+    static constexpr int kActivityCtx = 20;  // q: bitLength of the activity (<= 19)
     static constexpr int kCtxB = 32;
     static constexpr int kMaxClass = 17;
     static constexpr int kMantBits = 3;  // modelled mantissa bits (the rest are equiprobable)
+    static constexpr int kMixRate = 8;
+    static constexpr int kMixInit = 32768;  // initial weight of each of the two models (1/2)
 
-    // mix = false (fast profile): only the first model, no mixing
-    // tex > 0: a third model for the zero flag, with tex contexts (texture: the
-    // signed local gradients), mixed with the other two (its weight starts at
-    // 0); with texSign the sign is also predicted by two mixed models.
-    explicit ResidualModel(int maxAbs, bool mix = true, int tex = 0, bool texSign = false)
-        : mix_(mix),
-          tex_(mix ? tex : 0),
-          texSign_(tex_ && texSign),
-          mixSign_(3, 27, mixRate(), 16),
-          maxClass_(bitLength(static_cast<uint32_t>(maxAbs)) - 1),
-          mixZero_(tex_ ? 4 : 3, kActivityCtx, mixRate(), 16),
-          mixCls_(3, (kMaxClass + 1) * 4, mixRate(), 16) {
+    explicit ResidualModel(int maxAbs)
+        : maxClass_(bitLength(static_cast<uint32_t>(maxAbs)) - 1),
+          mixZero_(3, kActivityCtx, kMixRate, 16),
+          mixCls_(3, (kMaxClass + 1) * 4, kMixRate, 16) {
         for (Mixer* m : {&mixZero_, &mixCls_}) {
-            m->initWeight(0, mixInit());
-            m->initWeight(1, (1 << 16) - mixInit());
+            m->initWeight(0, kMixInit);
+            m->initWeight(1, (1 << 16) - kMixInit);
             m->initWeight(2, 0);
         }
-        if (tex_) mixZero_.initWeight(3, 0);
-        mixSign_.initWeight(0, 1 << 16);
-        mixSign_.initWeight(1, 0);
-        mixSign_.initWeight(2, 0);
-        if (texSign_) signT_.resize(static_cast<size_t>(tex_));
-        if (tex_) zeroT_.resize(static_cast<size_t>(tex_));
-        zero_.resize(kActivityCtx * 9);
+        zero_.resize(kActivityCtx * 3);
         zeroB_.resize(kCtxB);
         sign_.resize(27);
         cls_.resize(kActivityCtx * (kMaxClass + 1));
@@ -192,28 +175,13 @@ public:
         mant_.resize((kMaxClass + 1) * 4 * 8);
     }
 
-    // zctx in 0..8 (neighbouring residuals that are zero x fractional part of
-    // the prediction), sctx in 0..26,
-    // q in 0..kActivityCtx-1, qb in 0..kCtxB-1.
+    // q in 0..kActivityCtx-1 (activity), zctx in 0..2 (neighbouring residuals
+    // that are zero), sctx in 0..26 (signs of the neighbouring residuals x side
+    // of the rounding of the prediction), qb in 0..kCtxB-1 (expected error).
     template <class Coder>
-    int code(Coder& c, int e, int q, int zctx, int sctx, int qb, int tctx = 0) {
-        tz_ = tex_ ? &zeroT_[static_cast<size_t>(tctx)] : nullptr;
-        if (mixedBit(c, zero_[q * 9 + zctx], zeroB_[qb], mixZero_, q, e == 0)) return 0;
-        int neg;
-        if (texSign_) {
-            BitModel& a = sign_[sctx];
-            BitModel& b = signT_[static_cast<size_t>(tctx)];
-            mixSign_.add(stretch(p1of(a)));
-            mixSign_.add(stretch(p1of(b)));
-            mixSign_.add(256);
-            const int p1 = mixSign_.mix(sctx);
-            neg = c.bit(p0from12(p1), e < 0);
-            mixSign_.update(neg);
-            a.update(neg);
-            b.update(neg);
-        } else {
-            neg = codeBit(c, sign_[sctx], e < 0);
-        }
+    int code(Coder& c, int e, int q, int zctx, int sctx, int qb) {
+        if (mixedBit(c, zero_[q * 3 + zctx], zeroB_[qb], mixZero_, q, e == 0)) return 0;
+        const int neg = codeBit(c, sign_[sctx], e < 0);
         const uint32_t mag = static_cast<uint32_t>(e < 0 ? -e : e);  // >= 1
 
         // class k: bitLength(mag) - 1, unary, the last 1 can be omitted
@@ -222,7 +190,6 @@ public:
         BitModel* cm = &cls_[q * (kMaxClass + 1)];
         BitModel* cmB = &clsB_[qb * (kMaxClass + 1)];
         const int qs = q >> 3 > 3 ? 3 : q >> 3;
-        tz_ = nullptr;
         while (k < maxClass_ && mixedBit(c, cm[k], cmB[k], mixCls_, k * 4 + qs, k < kEnc)) ++k;
 
         // mantissa: k bits below the leading one
@@ -235,39 +202,23 @@ public:
         return neg ? -static_cast<int>(v) : static_cast<int>(v);
     }
 
-    static int mixRate() { static int r = std::getenv("IC_MIXRATE") ? std::atoi(std::getenv("IC_MIXRATE")) : 8; return r; }
-    static int mixInit() { static int r = std::getenv("IC_MIXINIT") ? std::atoi(std::getenv("IC_MIXINIT")) : 32768; return r; }
-
 private:
     // One binary decision predicted by two models, mixed (with a bias input).
     template <class Coder>
     int mixedBit(Coder& c, BitModel& a, BitModel& b, Mixer& mx, int set, int bit) {
-        const bool mix = mix_;
-        if (!mix) {
-            const int r = c.bit(a.p0(), bit);
-            a.update(r);
-            return r;
-        }
         mx.add(stretch(p1of(a)));
         mx.add(stretch(p1of(b)));
         mx.add(256);
-        if (tz_) mx.add(stretch(p1of(*tz_)));
         const int p1 = mx.mix(set);
         const int r = c.bit(p0from12(p1), bit);
         mx.update(r);
         a.update(r);
         b.update(r);
-        if (tz_) tz_->update(r);
         return r;
     }
 
-    bool mix_;
-    int tex_;
-    bool texSign_;
-    Mixer mixSign_;
     int maxClass_;
-    BitModel* tz_ = nullptr;
-    std::vector<BitModel> zero_, zeroB_, sign_, cls_, clsB_, mant_, zeroT_, signT_;
+    std::vector<BitModel> zero_, zeroB_, sign_, cls_, clsB_, mant_;
     Mixer mixZero_, mixCls_;
 };
 

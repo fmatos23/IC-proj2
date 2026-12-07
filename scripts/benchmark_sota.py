@@ -9,14 +9,12 @@ and checks that decoding gives back exactly the original samples.
 
 Codecs:
   ours           : bin/img_lossless_enc / img_lossless_dec (gets the original file,
-                   with -rows/-cols/-bpp/-be|-le for RAW images); ours-fast and
-                   ours-fastest use the speed profiles; ours-mt codes one stripe per
-                   CPU in parallel (the only multi-threaded entry)
+                   with -rows/-cols/-bpp/-be|-le for RAW images)
   image specific : JPEG-LS (CharLS, via bin/charls_cli), JPEG-XL lossless
                    (cjxl -d 0, several efforts), PNG (optipng -o2)
   general purpose: zstd -19, xz -9, bzip2 -9 (applied to the original file)
 
-All codecs run single-threaded (except ours-mt), so they are comparable.
+All codecs run single-threaded, so they are comparable.
 
 Image codecs need a PNM file: 16-bit RAW images are converted to a 16-bit
 PGM first (same samples, conversion not timed); gzipped PPMs (kodak/) are
@@ -59,13 +57,6 @@ CODECS = [
     # our codec: reads the original file (RAW parameters given as options)
     ("ours", "ours", ["{bin}/img_lossless_enc", "{raw}", "{in}", "{out}"], ["{bin}/img_lossless_dec", "{in}", "{out}"],
      "icl", False),
-    ("ours-fast", "ours", ["{bin}/img_lossless_enc", "-fast", "{raw}", "{in}", "{out}"],
-     ["{bin}/img_lossless_dec", "{in}", "{out}"], "icl", False),
-    ("ours-fastest", "ours", ["{bin}/img_lossless_enc", "-fastest", "{raw}", "{in}", "{out}"],
-     ["{bin}/img_lossless_dec", "{in}", "{out}"], "icl", False),
-    # stripes coded in parallel, one per CPU of the machine
-    ("ours-mt", "ours", ["{bin}/img_lossless_enc", "-t", str(os.cpu_count() or 1), "{raw}", "{in}", "{out}"],
-     ["{bin}/img_lossless_dec", "{in}", "{out}"], "icl", False),
     ("jpeg-ls", "image", ["{charls}", "enc", "{in}", "{out}"], ["{charls}", "dec", "{in}", "{out}"], "jls", False),
     ("jpeg-xl-e1", "image", ["cjxl", "{in}", "{out}", "-d", "0", "-e", "1", "--num_threads=1", "--quiet"],
      ["djxl", "{in}", "{out}", "--num_threads=1", "--quiet"], "jxl", False),
@@ -178,7 +169,7 @@ def fill(template, raw=(), **kw):
 
 
 def check_tools(codecs, charls):
-    needs = {"ours": [], "ours-fast": [], "ours-fastest": [], "ours-mt": [], "jpeg-ls": [], "png-optipng": ["optipng", "pngtopnm"], "zstd-19": ["zstd"], "xz-9": ["xz"],
+    needs = {"ours": [], "jpeg-ls": [], "png-optipng": ["optipng", "pngtopnm"], "zstd-19": ["zstd"], "xz-9": ["xz"],
              "bzip2-9": ["bzip2"]}
     ok = []
     for c in codecs:

@@ -87,36 +87,6 @@ while IFS=$'\t' read -r name opts; do
     lossless_rt "$T/special/$name" $opts
 done < "$T/special/manifest.txt"
 
-echo "== Lossless codec: speed profiles and stripes (-fast, -fastest, -t n)"
-lossless_rt_opts() {  # lossless_rt_opts "encoder options" file
-    local o=$1 f=$2
-    # shellcheck disable=SC2086
-    if $B/img_lossless_enc $o "$f" "$T/ll.c" 2>"$T/ll.err" && $B/img_lossless_dec "$T/ll.c" "$T/ll.d" 2>>"$T/ll.err" &&
-        cmp -s "$f" "$T/ll.d"; then
-        pass "[$o] $(basename "$f")"
-    else
-        bad "[$o] $(basename "$f"): $(head -c 200 "$T/ll.err")"
-    fi
-}
-for f in imgs-pgm8/lena.pgm imgs-ppm/tulips.ppm imgs-ppm/arial.ppm; do
-    [ -f "$f" ] || continue
-    for o in "-fast" "-fastest" "-t 2" "-t 7" "-fast -t 3"; do lossless_rt_opts "$o" "$f"; done
-done
-for f in imgs-raw16/jkt*.raw; do
-    [ -f "$f" ] && lossless_rt_opts "-t 4 -rows 1124 -cols 1124 -bpp 16" "$f"
-done
-for name in p5_1x1.pgm p5_row_1x50.pgm p5_col_50x1.pgm p6_16bit.ppm p5_maxval1000.pgm raw16be_trailing-1x30x45.raw; do
-    opts=$(grep -P "^$name\t" "$T/special/manifest.txt" | cut -f2)
-    lossless_rt_opts "-t 5 $opts" "$T/special/$name"
-done
-# the same file decoded with 1 thread and with several threads
-if [ -f imgs-ppm/tulips.ppm ]; then
-    $B/img_lossless_enc -t 4 imgs-ppm/tulips.ppm "$T/st.c"
-    $B/img_lossless_dec -t 1 "$T/st.c" "$T/st1.ppm" && $B/img_lossless_dec -t 4 "$T/st.c" "$T/st4.ppm" &&
-        cmp -s "$T/st1.ppm" "$T/st4.ppm" && cmp -s imgs-ppm/tulips.ppm "$T/st1.ppm" &&
-        pass "4 stripes decoded with 1 and with 4 threads" || bad "4 stripes decoded with 1 and with 4 threads"
-fi
-
 echo "== Lossless codec: corrupted input must be rejected (no crash, no wrong output)"
 $B/img_lossless_enc imgs-pgm8/lena.pgm "$T/ok.c" 2>/dev/null || $B/img_lossless_enc "$T/special/p5_basic.pgm" "$T/ok.c"
 n=$(stat -c %s "$T/ok.c")

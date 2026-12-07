@@ -318,4 +318,9 @@ Para cada utilização relevante, responder às perguntas do enunciado: *Qual er
 - **O que se fez:** ablação de 24 configurações em 7 conjuntos (`scripts/ablation.py`); só esta peça prejudicava de forma consistente. Removida do código (os ficheiros comprimidos ficaram byte a byte iguais aos de antes da remoção, com ela desligada); 149 testes continuam a passar.
 - **Resultado:** conjunto separado −26,9% → −27,5% vs JPEG-LS (empate com o JPEG-XL e9); sintéticas −6,5%; JPEG −2,2%; cor 16 bits +0,3%.
 
+**Registo (Parte II, simplificação):**
+- **Pedido do aluno:** cortar o que é difícil de entender e ganha pouco; a IA fez o inventário, mediu bits/tempo/memória de cada peça e propôs cortes; o aluno decidiu (manter só a cascata do que estava em dúvida).
+- **Verificação:** o codec cortado foi comparado com a versão anterior com as mesmas peças desligadas: ficheiros iguais exceto os 10 bytes de cabeçalho removidos (73 ficheiros); 126 testes.
+- **Resultado:** −0,3 a −2,7% de compressão, +40% de velocidade a codificar, +34% a descodificar, 24 → 15 MB. A IA tinha previsto ~10% de ganho de tempo; foi muito mais (contava mal o custo do modelo T e do contador de duas velocidades, e a passagem extra pela imagem do `gshift`).
+
 > Dica: ir acrescentando aqui uma entrada por cada sessão de trabalho com IA. No fim, o relatório 2 escreve-se quase sozinho.

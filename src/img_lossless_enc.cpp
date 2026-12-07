@@ -23,10 +23,6 @@ static void usage() {
         "\n"
         "Options:\n"
         "  -v         print statistics (mode, bits per pixel per channel, time)\n"
-        "  -fast      faster encoding and decoding, files ~1-2% larger\n"
-        "  -fastest   much faster, files ~5% larger (close to JPEG-LS + colour transform)\n"
-        "  -t n       split the image into n stripes coded in parallel (n threads);\n"
-        "             files slightly larger; default 1\n"
         "RAW images:\n"
         "  -rows n -cols n [-bpp 8|16] [-be|-le]   (default 8 bpp, big-endian)\n";
 }
@@ -36,18 +32,11 @@ int main(int argc, char** argv) {
         RawParams raw;
         std::string in, out;
         bool verbose = false;
-        EncodeOptions opt;
         for (int i = 1; i < argc; ++i) {
             std::string a = argv[i];
             if (parseRawOption(argc, argv, i, raw)) continue;
             if (a == "-h" || a == "--help") { usage(); return 0; }
             if (a == "-v") verbose = true;
-            else if (a == "-fast") opt.profile = 1;
-            else if (a == "-fastest") opt.profile = 2;
-            else if (a == "-t" && i + 1 < argc) {
-                opt.threads = std::atoi(argv[++i]);
-                if (opt.threads < 1 || opt.threads > 4096) throw std::runtime_error("-t needs a number between 1 and 4096");
-            }
             else if (!a.empty() && a[0] == '-') throw std::runtime_error("unknown option " + a);
             else if (in.empty()) in = a;
             else if (out.empty()) out = a;
@@ -58,7 +47,7 @@ int main(int argc, char** argv) {
         const auto t0 = std::chrono::steady_clock::now();
         const std::vector<uint8_t> file = readFileBytes(in);
         CodecStats st;
-        const std::vector<uint8_t> comp = losslessEncode(file, raw, verbose ? &st : nullptr, opt);
+        const std::vector<uint8_t> comp = losslessEncode(file, raw, verbose ? &st : nullptr);
         writeFileBytes(out, comp);
         const double secs = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
 

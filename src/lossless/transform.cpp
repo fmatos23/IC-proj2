@@ -12,8 +12,6 @@ const char* transformName(int t) {
         case kNone: return "RGB";
         case kSubG: return "G,R-G,B-G";
         case kRCT: return "RCT";
-        case kYCoCg: return "YCoCg-R";
-        case kSubGR: return "G,R-G,B-(R+G)/2";
     }
     return "?";
 }
@@ -27,10 +25,6 @@ void transformRange(int t, int channels, int maxval, int lo[3], int hi[3]) {
     // differences of two samples span [-maxval, maxval]
     lo[1] = lo[2] = -maxval;
     hi[1] = hi[2] = maxval;
-    if (t == kYCoCg) {  // Y in [0, maxval]; Co, Cg in [-maxval, maxval]
-        lo[0] = 0;
-        hi[0] = maxval;
-    }
 }
 
 void forwardTransform(int t, int channels, const uint16_t* in, int32_t* out, size_t pixels) {
@@ -48,16 +42,6 @@ void forwardTransform(int t, int channels, const uint16_t* in, int32_t* out, siz
                 break;
             case kRCT:
                 o[0] = floorShift(R + 2 * G + B, 2); o[1] = R - G; o[2] = B - G;
-                break;
-            case kYCoCg: {
-                const int32_t co = R - B;
-                const int32_t tt = B + floorShift(co, 1);
-                const int32_t cg = G - tt;
-                o[0] = tt + floorShift(cg, 1); o[1] = co; o[2] = cg;
-                break;
-            }
-            case kSubGR:
-                o[0] = G; o[1] = R - G; o[2] = B - floorShift(R + G, 1);
                 break;
         }
     }
@@ -78,16 +62,6 @@ void inverseTransform(int t, int channels, const int32_t* in, uint16_t* out, siz
                 break;
             case kRCT:
                 G = s[0] - floorShift(s[1] + s[2], 2); R = s[1] + G; B = s[2] + G;
-                break;
-            case kYCoCg: {
-                const int32_t tt = s[0] - floorShift(s[2], 1);
-                G = s[2] + tt;
-                B = tt - floorShift(s[1], 1);
-                R = B + s[1];
-                break;
-            }
-            case kSubGR:
-                G = s[0]; R = s[1] + G; B = s[2] + floorShift(R + G, 1);
                 break;
         }
         out[3 * p] = static_cast<uint16_t>(R);

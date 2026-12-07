@@ -7,8 +7,6 @@
 //   kNone    R, G, B
 //   kSubG    G, R-G, B-G
 //   kRCT     Y=floor((R+2G+B)/4), R-G, B-G        (JPEG 2000 reversible transform)
-//   kYCoCg   Y, Co, Cg                             (YCoCg-R, lifting form)
-//   kSubGR   G, R-G, B-(R+G)/2
 #pragma once
 
 #include <cstddef>
@@ -17,7 +15,7 @@
 
 namespace ic {
 
-enum ColorTransform : uint8_t { kNone = 0, kSubG = 1, kRCT = 2, kYCoCg = 3, kSubGR = 4, kNumTransforms = 5 };
+enum ColorTransform : uint8_t { kNone = 0, kSubG = 1, kRCT = 2, kNumTransforms = 3 };
 
 const char* transformName(int t);
 

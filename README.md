@@ -99,19 +99,8 @@ bin/img_cmp imgs-ppm/lena.ppm lena_4bit.ppm
 bin/img_lossless_enc [-v] input_img compressed_file                                   # PGM / PPM
 bin/img_lossless_enc [-v] -rows n -cols n input_img compressed_file                   # 8 bpp RAW
 bin/img_lossless_enc [-v] -rows n -cols n -bpp 16 [-be|-le] input_img compressed_file # 16 bpp RAW
-bin/img_lossless_dec [-v] [-t n] compressed_file output_img
+bin/img_lossless_dec [-v] compressed_file output_img
 ```
-
-Encoder options (all optional; the default gives the best compression):
-
-| Option | Effect (measured on the course images) |
-|---|---|
-| `-fast` | ~15% faster decoding, ~35% faster encoding, files 1–2% larger |
-| `-fastest` | ~40% faster, files 4–6% larger |
-| `-t n` | splits the image into n stripes of rows coded independently in parallel (encoder and decoder); files 0.1–1% larger with 2 stripes (more for palette images); 2 threads: ~1.9× faster decoding |
-
-The decoder needs no options: it reads the profile and the number of stripes
-from the file and uses all cores for files with stripes (`-t n` limits them).
 
 The decoded file is byte-for-byte identical to the input, including PNM
 comments and any bytes after the samples. The decoder needs no options: the
@@ -134,28 +123,26 @@ How it works:
 - **Value packing (grey images):** if only some of the values between the
   minimum and the maximum occur, the rank of each value is coded instead (the
   set of values used is sent as a bitmap), when that is cheaper on the sample.
-- **Prediction:** a blend of 9 predictors, weighted by 1/(recent error of each
-  predictor at W, N, NW, NE), with 3 fractional bits: W, N, W+N−NW, W+NE−N,
-  2N−NN, two adaptive linear predictors trained online with normalised LMS
-  (12 taps: 9 causal neighbours and, for colour channels 1–2, the previous
-  channels at the same pixel; fast and slow learning rates) and, for channels
-  1–2, two "same gradient as the previous channel" predictors. A second-stage
-  NLMS predicts the remaining error from the neighbouring residuals (it
-  replaced the JPEG-LS-style bias correction, which then hurt). The residual
-  is reduced modulo the sample range.
+- **Prediction:** a blend of 7 predictors (9 for colour channels 1–2),
+  weighted by 1/(1 + 2 × recent error of each predictor at W, NW, N, NE), with
+  3 fractional bits: W, N, W+N−NW, W+NE−N, 2N−NN, two adaptive linear
+  predictors trained online with normalised LMS (12 taps: 9 causal neighbours
+  and, for colour channels 1–2, the previous channels at the same pixel; fast
+  and slow learning rates) and, for channels 1–2, two "same gradient as the
+  previous channel" predictors. A second-stage NLMS (the "cascade") predicts
+  the remaining error from the neighbouring residuals. The residual is reduced
+  modulo the sample range.
 - **Entropy coding:** the residual is binarised (zero flag, sign, magnitude
   class in unary, mantissa bits); each decision is coded by a binary adaptive
   arithmetic coder. Zero flag and class bits mix (logistic mixing) two models
-  with different contexts (local activity + recent residuals + spread of the
-  predictions; expected error of the blend + channel-0 residual); the fractional part of the prediction is
-  also used as context for the zero flag and the sign. A third model, with the
-  signed local gradients (NE−N, N−NW, NW−W, 13 levels each) as context, is
-  mixed into the zero flag and the sign (helps on images decoded from JPEG,
-  with piecewise-constant chroma). Probabilities adapt with
-  a rate that starts at 1/(n+1.5) and settles at 1/256.
+  with different contexts (A: local activity + neighbouring residuals, and how
+  many of them are zero; B: expected error of the blend + channel-0 residual).
+  The sign uses the signs of the neighbouring residuals and the side to which
+  the prediction was rounded. Each probability adapts with a rate that starts
+  at 1/(n+1.5) and settles at 1/256.
 - **Match model (synthetic images):** a hash table remembers, for each context
-  of exact neighbouring pixels (3 window sizes), the pixel that followed it
-  (and the one before that); when the context repeats, one binary decision
+  of exact neighbouring pixels (3 window sizes), the pixel that followed it;
+  when the context repeats, one binary decision
   says whether the pixel is the remembered one, and if so its residuals are not
   coded. It is enabled per image only if it saves at least 1% on the sample
   (text, charts and screenshots; photographs almost never), so it costs no
@@ -171,9 +158,7 @@ row straight into the output file buffer. Peak memory is about the size of
 the input plus the output file (~5 bytes/pixel for 8-bit PPM).
 
 All arithmetic that the decoder must repeat is integer, so the bitstream does
-not depend on the machine or the compiler flags. For experiments only, the
-environment variables `IC_TUNE`, `IC_TRANSFORM`, `IC_PALETTE`, `IC_TCAND`,
-`IC_MIXRATE` and `IC_MIXINIT` override encoder choices (see `codec.cpp`).
+not depend on the machine or the compiler flags.
 
 Source: `src/lossless/` (`range_coder.hpp`, `model.hpp`, `predictor.hpp`,
 `palette.hpp`, `transform.{hpp,cpp}`, `crc32.hpp`, `codec.{hpp,cpp}`), shared by `src/img_lossless_enc.cpp` and
