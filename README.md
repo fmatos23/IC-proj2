@@ -1,106 +1,80 @@
-# Information and Coding 2026/27 — Trabalho Prático n.º 1
+# IC — Trabalho prático 2: codificação de imagem
 
-Ferramentas de análise de áudio, um codec sem perdas e um codec com perdas
-baseado na MDCT, em C++20.
+Informação e Codificação 2026/27, Universidade de Aveiro.
+Francisco Matos (113726) e Duarte Lourenço (114421).
 
-| Autor | N.º mec. | Contribuição |
+O projeto tem três partes:
+
+| Parte | Programas | O que fazem |
 |---|---|---|
-| Duarte Lourenço | 114421 | Base comum, `wav_hist`, BitStream, Golomb/Rice, codec sem perdas, comparação com FLAC/zstd/xz |
-| Francisco Matos | 113726 | `wav_cmp`, `wav_quant`, `wav_effects`, `metrics.hpp`, MDCT, codec com perdas, comparação com MP3/AAC |
+| I | `img_hist`, `img_quant`, `img_cmp` | Histogramas e entropia, quantização escalar uniforme, erro máximo e PSNR |
+| II | `img_lossless_enc`, `img_lossless_dec` | Codec sem perdas (predição, modelação de contexto e codificação aritmética) |
+| III | `img_lossy_enc`, `img_lossy_dec` | Codec com perdas (DCT 8×8, quantização e o codificador aritmético da Parte II) |
 
-O grupo passou a ter dois elementos a partir de outubro de 2026.
+Todos os programas leem PGM, PPM e RAW, com 8 ou 16 bits por amostra.
 
-**Relatórios** (`docs/relatorio/`): `relatorio_trabalho.pdf` descreve o trabalho
-e `relatorio_ia.pdf` descreve o uso de ferramentas de IA. As fontes LaTeX estão
-ao lado dos PDF.
+## Requisitos
 
----
+- Linux, `make` e `g++` com suporte para C++17.
+- Só para os gráficos do `img_hist`: Python 3 com `numpy` e `matplotlib`.
 
-## Compilar
+## Compilar e testar
 
-```bash
-sudo apt install -y build-essential cmake pkg-config libsndfile1-dev
-cmake -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build -j
+```sh
+make          # compila os programas para bin/
+make test     # testes automáticos
+make clean
 ```
 
-Os executáveis ficam em `build/`. Para as comparações com o estado da arte são
-precisos o `flac`, o `zstd`, o `xz-utils` e o `ffmpeg`, e para as figuras o
-`numpy` e o `matplotlib`.
+As imagens de teste da cadeira (`imgs-pgm8/`, `imgs-ppm/`, `imgs-raw16/`) não estão no repositório. Para correr `make test`, copiem-se para a raiz do projeto.
 
-## Usar
+## Utilização
 
-| Invocação | Efeito |
-|---|---|
-| `wav_hist [-k K] [-o f.csv] in.wav canal` | Histograma de um canal (`0`, `1`, `mid` ou `side`), em bins de 2^K valores |
-| `wav_cmp orig.wav mod.wav` | MSE, L∞ e SNR por canal e para o MID |
-| `wav_quant -b BITS [-t] in.wav out.wav` | Quantização uniforme para BITS bits, ponto médio ou truncagem (`-t`) |
-| `wav_effects in.wav out.wav efeito [par.]` | Efeitos `echo`, `multiecho`, `am` e `vdelay` |
-| `wav_lossless_enc [-b N] [-r] [--threads T] in.wav comp` | Codifica sem perdas, blocos de N amostras, T fios |
-| `wav_lossless_dec comp out.wav` | Descodifica e reproduz o original byte a byte |
-| `wav_lossy_enc [-r KBPS \| -s DB \| -q PASSO] [-n N] [-z R] [-l] in.wav comp` | Codifica com perdas por débito, SNR ou passo fixo |
-| `wav_lossy_dec comp out.wav` | Descodifica com perdas |
+```sh
+bin/img_hist [-bits lo-hi] [-noplot] imagem
+bin/img_quant -b bits [-index] imagem saida
+bin/img_cmp original outra
 
-O ficheiro produzido pelo codec sem perdas não depende do número de fios, pelo
-que `--threads` altera o tempo e não o resultado.
+bin/img_lossless_enc [-v] imagem comprimido
+bin/img_lossless_dec [-v] comprimido saida
 
-## Testes e verificação
-
-```bash
-./build/test_midside && ./build/test_bitstream && ./build/test_golomb && ./build/test_mdct
-bash scripts/testa_lossless.sh        # 25 casos-limite do codec sem perdas
-python3 scripts/verifica_numpy.py     # recálculo independente das métricas em numpy
+bin/img_lossy_enc [-v] [-q 1..100] imagem comprimido     # -q 75 por omissão
+bin/img_lossy_dec [-v] comprimido saida
 ```
 
-## Resultados principais
+Nas imagens RAW, que não têm cabeçalho, indicam-se as dimensões com `-rows n -cols n` e, a 16 bits, `-bpp 16` e a ordem dos bytes (`-be` por omissão, ou `-le`). Os descodificadores leem estas informações do ficheiro comprimido. Correr um programa sem argumentos mostra todas as opções.
 
-Nos 20 ficheiros de treino, com o processador fixo em `performance` e o melhor
-de três execuções.
+Exemplos:
 
-- **Codec sem perdas.** Taxa total de 2,2838, contra 2,5675 do `flac -8`, 2,0360
-  do `xz -9` e 1,8202 do `zstd -19`. Reproduz o original byte a byte e usa
-  4,8 MiB de memória, independentemente da duração do áudio
-  (`docs/resultados/medicoes.txt`).
-- **Codec com perdas.** A 128 kbit/s, 45,97 dB de SNR médio, contra 21,64 dB do
-  MP3 e 25,38 dB do AAC, em 0,34 s e com 5,4 MiB de memória
-  (`docs/resultados/benchmark_lossy.csv`). O SNR favorece o nosso codec por
-  construção, porque é a grandeza que ele minimiza, pelo que esta diferença não
-  significa melhor qualidade percebida.
-- **Parâmetros do codec com perdas.** Bloco N = 2048 e zona morta z = 0,40 são
-  os melhores a 64 e a 128 kbit/s, e o MID/SIDE ortonormal ganha 1,4 a 1,7 dB
-  (`docs/resultados/experiments_lossy.csv`).
+```sh
+bin/img_lossless_enc peppers.ppm peppers.icl
+bin/img_lossless_dec peppers.icl recuperada.ppm
 
-## Estrutura
+bin/img_lossy_enc -q 50 peppers.ppm peppers.icy
+bin/img_lossy_dec peppers.icy peppers_q50.ppm
+bin/img_cmp peppers.ppm peppers_q50.ppm
 
-```
-├── CMakeLists.txt            cada src/*.cpp dá origem a um programa
-├── src/
-│   ├── common/               base comum usada por todos os programas
-│   │   ├── wav_io.hpp        ler e escrever WAV
-│   │   ├── wav_stream.hpp    ler e escrever WAV em fluxo, sem libsndfile
-│   │   ├── wav_raw.hpp       preservação do contentor do WAV original
-│   │   ├── wav_header.hpp    cabeçalho de 44 bytes para os WAV novos
-│   │   ├── channels.hpp      MID e SIDE
-│   │   ├── bitstream.hpp     escrita e leitura bit a bit
-│   │   ├── golomb.hpp        códigos de Golomb/Rice
-│   │   ├── metrics.hpp       MSE, L-infinito e SNR
-│   │   ├── mdct.hpp          MDCT rápida por FFT
-│   │   ├── rangecoder.hpp    codificador aritmético adaptativo
-│   │   └── lossy.hpp         partes comuns do codec com perdas
-│   ├── wav_hist.cpp  wav_cmp.cpp  wav_quant.cpp  wav_effects.cpp
-│   ├── wav_lossless_enc.cpp  wav_lossless_dec.cpp
-│   ├── wav_lossy_enc.cpp     wav_lossy_dec.cpp
-│   └── test_midside.cpp  test_bitstream.cpp  test_golomb.cpp  test_mdct.cpp
-├── scripts/                  testes, comparações, varreduras e figuras
-├── medicoes_relatorio.sh     medições usadas no Relatório 1
-├── varredura_bloco.py        varredura do tamanho de bloco
-├── analise_parte1.py         entropias e desvios padrão da Parte I
-├── bench_hist.py             histograma em C++, Python e numpy
-├── docs/
-│   ├── relatorio/            relatórios em LaTeX, PDF e figuras
-│   └── resultados/           medições que sustentam as tabelas dos relatórios
-├── data/                     ficheiros .wav de teste (não vai para o Git)
-└── build/                    programas compilados (não vai para o Git)
+bin/img_lossless_enc -rows 1124 -cols 1124 -bpp 16 -be jkt.raw jkt.icl
 ```
 
-O `docs/resultados/LEIA-ME.md` diz o que cada ficheiro de resultados contém.
+## Organização do repositório
+
+```
+src/common/        leitura e escrita de imagens (partilhado por todos os programas)
+src/lossless/      codec sem perdas (Parte II)
+src/lossy/         codec com perdas (Parte III)
+src/img_*.cpp      programas
+tests/             testes automáticos (make test) e geração de ficheiros especiais
+scripts/           comparação com outros codecs e obtenção de imagens de teste
+experiments/       experiências da Parte III (escolha da transformada, curvas taxa-distorção, tempo e memória)
+tools/             interface de linha de comandos para o JPEG-LS (CharLS), usada na comparação
+results/           resultados das medições
+```
+
+## Resultados
+
+- `results/sota_final_*.md`: codec sem perdas comparado com JPEG-LS, JPEG-XL, PNG, zstd, xz e bzip2, nas imagens da cadeira e em conjuntos de imagens independentes.
+- `results/lossy_dct_experiments.md`: experiências e curvas taxa-distorção do codec com perdas.
+- `results/lossy_speed_memory.md`: tempo e memória do codec com perdas, comparado com JPEG, JPEG 2000 e JPEG-XL à mesma taxa.
+
+A comparação do codec sem perdas corre com `make bench` (precisa do CharLS, do JPEG-XL e do `optipng` instalados).
