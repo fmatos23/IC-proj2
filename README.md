@@ -242,7 +242,7 @@ JPEG 2000 and JPEG-XL at the same rate). Results: `results/lossy_*.md`.
 
 Note: at the very top of the scale (q ≈ 95–100) the lossless codec gives
 smaller files, and exact ones (e.g. `lena.pgm` at q = 100: 177 631 bytes and
-PSNR 78 dB, against 132 715 bytes lossless). The lossy codec could switch to the
+PSNR 78 dB, against 132 910 bytes lossless). The lossy codec could switch to the
 lossless one there, but it was kept separate on purpose so that each codec's
 performance is assessed on its own.
 

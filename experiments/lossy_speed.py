@@ -13,6 +13,7 @@ Needs: cjpeg/djpeg, opj_compress/opj_decompress, cjxl/djxl.
 Usage: python3 experiments/lossy_speed.py OUT.md [-q 50 75] images...
 """
 import os
+import platform
 import re
 import statistics
 import subprocess
@@ -45,6 +46,23 @@ def psnr(orig, dec):
     out = subprocess.run([os.path.join(BIN, "img_cmp"), orig, dec], capture_output=True, text=True).stdout
     last = [l for l in out.strip().split("\n") if l.strip()][-1].split()
     return float(last[-1]) if last[-1] != "inf" else float("inf")
+
+
+def tool_versions():
+    def first(cmd, pat):
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        m = re.search(pat, r.stdout + r.stderr)
+        return m.group(1) if m else "?"
+    cpu = "?"
+    with open("/proc/cpuinfo") as f:
+        for l in f:
+            if l.startswith("model name"):
+                cpu = l.split(":", 1)[1].strip()
+                break
+    return (cpu, platform.system() + " " + platform.release(),
+            first(["cjpeg", "-version"], r"version\s+(\S+)"),
+            first(["opj_compress", "-h"], r"library v?([0-9][0-9.]*[0-9])"),
+            first(["cjxl", "--version"], r"cjxl v?(\S+)"))
 
 
 def pnm_info(path):
@@ -81,13 +99,13 @@ def main():
             jc, jd = os.path.join(tmp, "o.jpg"), os.path.join(tmp, "j" + ext)
             best = None
             for jq in range(5, 101):
-                subprocess.run(["cjpeg", "-optimize", "-quality", str(jq), "-outfile", jc, img], check=True, capture_output=True)
+                subprocess.run(["cjpeg", "-optimize", "-sample", "1x1", "-quality", str(jq), "-outfile", jc, img], check=True, capture_output=True)
                 b = 8.0 * os.path.getsize(jc) / px
                 if best is None or abs(b - target) < abs(best[1] - target):
                     best = (jq, b)
                 if b > target * 1.3:
                     break
-            te, me = timed(["cjpeg", "-optimize", "-quality", str(best[0]), "-outfile", jc, img])
+            te, me = timed(["cjpeg", "-optimize", "-sample", "1x1", "-quality", str(best[0]), "-outfile", jc, img])
             td, md = timed(["djpeg", "-pnm", "-outfile", jd, jc])
             rows.append((q, "JPEG", img, 8.0 * os.path.getsize(jc) / px, psnr(img, jd), te, td, me, md, px))
 
@@ -114,11 +132,15 @@ def main():
             rows.append((q, "JPEG-XL e7", img, 8.0 * os.path.getsize(xc) / px, psnr(img, xd), te, td, me, md, px))
             print(os.path.basename(img), q, flush=True)
 
+    cpu, osv, vj, vk, vx = tool_versions()
     lines = ["# Parte III: tempo e memória contra a família JPEG, à mesma taxa", "",
+             f"Máquina: {cpu}, {osv}. Versões: cjpeg (libjpeg-turbo) {vj}, opj_compress (OpenJPEG) {vk}, cjxl (libjxl) {vx}.", "",
              f"Imagens: {len(images)} ({', '.join(sorted({os.path.basename(os.path.dirname(i)) for i in images}))}). "
              "Para cada imagem e qualidade do nosso codec, os outros foram ajustados para a mesma taxa (bpp). "
              "Tempo de CPU (user+sys), mínimo de 3 corridas (comandos rápidos: média de lotes de 10–50), uma thread; memória = máximo RSS. "
-             "O JPEG não chega às taxas mais altas (qualidade 100 é o seu máximo): nesse caso fica abaixo da taxa dos outros.", ""]
+             "O JPEG é usado sem subamostragem da crominância (`-sample 1x1`, 4:4:4), para não perder PSNR nas imagens a cores. "
+             "Se mesmo com qualidade 100 não chegar à taxa do nosso, fica abaixo da taxa dos outros. "
+             "Nota: o cjxl otimiza por omissão a qualidade visual (distância perceptual), não o PSNR, por isso o seu PSNR não mostra o que ele otimiza.", ""]
     for kind, sel in (("cinzento (PGM)", 1), ("cores (PPM)", 3)):
         for q in qs:
             sub = [r for r in rows if r[0] == q and pnm_info(r[2])[2] == sel]

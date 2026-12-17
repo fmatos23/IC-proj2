@@ -209,7 +209,7 @@ dos NLMS e o erro do canal 0 nos contextos. Também anulava os contextos da part
 previsão sempre que alterava a previsão. Foi **removida do código**.
 
 Para ver se havia mais peças assim, refiz a ablação de todas, com o codec completo
-(`scripts/ablation.py`, `results/ablation_dev.csv` e `ablation_check.csv`): cada peça desligada
+(`scripts/ablation.py`, `results/ablation_dev.csv` e `ablation_check.csv`; o script foi removido na simplificação, porque usava o mecanismo `IC_TUNE` que já não existe, e continua no histórico: `git show d40e157:scripts/ablation.py`): cada peça desligada
 sozinha, primeiro nos conjuntos de desenvolvimento (cadeira sem Kodak, sintéticas dev) e depois
 nos de verificação (separado, JPEG, sintéticas teste, médicas 16 bits, cor 16 bits). Variação do
 bpp médio ao **desligar** cada peça (positivo = a peça ajuda):
@@ -261,6 +261,26 @@ difícil e ganha pouco. Ficaram as peças com ganho claro: os 5 preditores fixos
 erros, os 2 NLMS, os preditores entre canais, a cascata, a mistura de 2 modelos, a mantissa com
 contexto, o lado do arredondamento no contexto do sinal, a escala de valores, o empacotamento, a
 paleta, a escolha da transformada de cor, o modelo de repetição, o CRC e o modo bytes.
+
+**Ablação das ferramentas por imagem** (`results/ablation_ferramentas.csv`). Medida a 2/12/2026,
+antes da simplificação, com uma versão experimental do codec (a de então, com interruptores por
+variável de ambiente que já não existem no código; o script e o binário não estão no
+repositório, só os resultados). Variação do bpp médio ao desligar cada peça e, entre
+parênteses, o máximo numa imagem; "—" = conjunto não medido para essa peça:
+
+| Peça desligada | cadeira sem Kodak (23) | Kodak (23) | separado (27) | JPEG (8) | sint. teste (15) | méd. 16 (5) | cor 16 (4) |
+|---|---|---|---|---|---|---|---|
+| empacotamento | +0,01% (máx. +0,4%) | — | +2,26% (máx. +30,7%) | — | — | +2,38% (máx. +19,9%) | — |
+| escala de valores | — | — | +0,01% (máx. +0,4%) | — | — | +0,00% (máx. +0,0%) | +11,74% (máx. +64,8%) |
+| paleta | — | +233,38% (máx. +380,3%) | −0,02% (máx. +0,0%) | — | +0,00% (máx. +0,0%) | — | — |
+| transformada fixa: nenhuma (RGB) | +0,69% (máx. +8,5%) | — | +2,09% (máx. +11,7%) | +6,92% (máx. +11,6%) | +0,37% (máx. +29,2%) | — | — |
+| transformada fixa: G, R−G, B−G | +2,25% (máx. +13,7%) | — | +1,03% (máx. +22,0%) | +0,68% (máx. +1,0%) | +5,41% (máx. +18,9%) | — | +0,16% (máx. +0,4%) |
+| mantissa com contexto | +1,34% (máx. +2,1%) | — | +1,74% (máx. +2,6%) | +2,17% (máx. +2,5%) | — | +1,16% (máx. +2,2%) | — |
+
+Origem dos números citados no relatório: empacotamento até +30,7% em
+`flower_small_depth10` (RAW 16 bits do conjunto separado; +19,9% na médica `693_UNCR`; nos 4 RAW
+da cadeira no máximo +0,4%); escala de valores +64,8% no fotograma `X_6`; mantissa com contexto
++1,34% na cadeira e +1,74% no separado.
 
 **Cortado** (removido do código):
 - código de experiências: o mecanismo `IC_TUNE` com ~25 parâmetros, as variáveis de ambiente,

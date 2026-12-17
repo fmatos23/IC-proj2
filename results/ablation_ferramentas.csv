@@ -1,0 +1,738 @@
+config,set,image,bpp
+default,cad,barbara.pgm,4.2586
+default,cad,bird.pgm,3.1288
+default,cad,dewey_defeats_truman.pgm,4.0296
+default,cad,lena.pgm,4.0501
+default,cad,sample-1280x853.pgm,4.9615
+default,cad,sample-1920x1280.pgm,3.3126
+default,cad,us000029.7.pgm,1.5676
+default,cad,airplane.ppm,10.6058
+default,cad,anemone.ppm,12.7891
+default,cad,arial.ppm,4.4068
+default,cad,baboon.ppm,17.1993
+default,cad,bike3.ppm,13.057
+default,cad,boat.ppm,14.7639
+default,cad,girl.ppm,10.9334
+default,cad,house.ppm,11.6107
+default,cad,lena.ppm,12.5646
+default,cad,monarch.ppm,8.2896
+default,cad,peppers.ppm,13.5758
+default,cad,tulips.ppm,9.3738
+default,cad,ERIS.2024-01-01T06:15:12.592_u16be-1x2046x2048.raw,12.2151
+default,cad,int20040906_00421872_img0-u16be-1x4200x2154.raw,6.1868
+default,cad,jkt19980403_00032950_img0-u16be-1x1124x1124.raw,5.0293
+default,cad,wht19951018_00166581_img0-u16be-1x1124x1124.raw,4.2677
+default,kod,01.256.ppm,4.2912
+default,kod,02.256.ppm,3.7462
+default,kod,03.256.ppm,1.8035
+default,kod,04.256.ppm,2.6969
+default,kod,05.256.ppm,3.6051
+default,kod,06.256.ppm,3.4537
+default,kod,07.256.ppm,2.3387
+default,kod,08.256.ppm,3.8786
+default,kod,09.256.ppm,2.9501
+default,kod,10.256.ppm,2.9905
+default,kod,11.256.ppm,3.0803
+default,kod,12.256.ppm,2.5614
+default,kod,13.256.ppm,4.7327
+default,kod,14.256.ppm,3.3714
+default,kod,15.256.ppm,2.4017
+default,kod,16.256.ppm,3.1234
+default,kod,17.256.ppm,3.2189
+default,kod,18.256.ppm,3.6803
+default,kod,19.256.ppm,3.1913
+default,kod,20.256.ppm,2.6525
+default,kod,21.256.ppm,3.3429
+default,kod,22.256.ppm,3.1855
+default,kod,23.256.ppm,1.7477
+default,sdev,text_document.pgm,0.094
+default,sdev,bar_chart.ppm,0.09
+default,sdev,jxl_P3-sRGB-color-bars.ppm,3.2356
+default,sdev,line_chart.ppm,0.6418
+default,sdev,sk_logo.ppm,3.3184
+default,sdev,ui_screenshot.ppm,0.1066
+default,sep,flower.pgm,2.6665
+default,sep,flower_small_d8.pgm,2.7539
+default,sep,sk_brick.pgm,2.5402
+default,sep,sk_camera.pgm,3.5781
+default,sep,sk_cell.pgm,0.8649
+default,sep,sk_coins.pgm,4.4527
+default,sep,sk_grass.pgm,6.2443
+default,sep,sk_gravel.pgm,5.3933
+default,sep,sk_microaneurysms.pgm,2.1838
+default,sep,sk_moon.pgm,1.4114
+default,sep,sk_page.pgm,3.9529
+default,sep,sk_text.pgm,3.9979
+default,sep,ws_cvo9xd_keong_macan_grayscale.pgm,2.9041
+default,sep,flower.ppm,6.0121
+default,sep,sk_astronaut.ppm,9.7118
+default,sep,sk_chelsea.ppm,8.4877
+default,sep,sk_coffee.ppm,10.7971
+default,sep,sk_color.ppm,2.3649
+default,sep,sk_ihc.ppm,8.2971
+default,sep,sk_motorcycle_left.ppm,9.9522
+default,sep,ws_cvo9xd_keong_macan_srgb8.ppm,7.9221
+default,sep,ws_tmshre_riaphotographs_srgb8.ppm,6.2716
+default,sep,ws_u76c0g_bliznaca_srgb8.ppm,7.4849
+default,sep,flower_small_depth10-u16be-1x532x510.raw,2.7555
+default,sep,flower_small_depth12-u16be-1x532x510.raw,2.7592
+default,sep,flower_small_depth14-u16be-1x532x510.raw,2.7629
+default,sep,flower_small_depth16-u16be-1x532x510.raw,2.7538
+default,jpg,flower_q85_gray.pgm,2.4744
+default,jpg,Bretagne1.ppm,8.2818
+default,jpg,Bretagne2.ppm,7.1891
+default,jpg,Cevennes2.ppm,5.4686
+default,jpg,bicycles.ppm,6.4869
+default,jpg,flower_cropped.ppm,6.5791
+default,jpg,flower_q85_420.ppm,5.7951
+default,jpg,flower_q85_444.ppm,5.9921
+default,stest,sk_chessboard_RGB.pgm,0.0504
+default,stest,sk_page.pgm,3.9529
+default,stest,sk_text.pgm,3.9979
+default,stest,heatmap.ppm,1.0081
+default,stest,histograms.ppm,0.1517
+default,stest,jxl_P3-sRGB-color-ring.ppm,3.1729
+default,stest,jxl_R2020-sRGB-color-bars.ppm,3.199
+default,stest,jxl_R2020-sRGB-color-ring.ppm,3.2097
+default,stest,jxl_colorful_chessboards.ppm,0.5819
+default,stest,jxl_ellipses.ppm,1.1501
+default,stest,jxl_rgb-to-gbr-test.ppm,1.4481
+default,stest,pie_chart.ppm,0.4176
+default,stest,scatter.ppm,0.9746
+default,stest,spreadsheet.ppm,0.1206
+default,stest,web_page.ppm,0.1974
+default,med,693_UNCR-u16be-1x512x512.raw,2.4192
+default,med,MR-SIEMENS-DICOM-WithOverlays-u16be-1x484x484.raw,2.3304
+default,med,MR2_UNCR-u16le-1x1024x1024.raw,4.1034
+default,med,RG1_UNCR-u16be-1x1955x1841.raw,9.2125
+default,med,RG3_UNCR-u16be-1x1760x1760.raw,2.0689
+default,cor,ElephantDream_4K.ppm,17.2564
+default,cor,X_4_2K_24_185_CBR_WB_000.ppm,32.6553
+default,cor,X_5_2K_24_235_CBR_STEM24_000.ppm,34.2962
+default,cor,X_6_2K_24_FULL_CBR_CIRCLE_000.ppm,18.6404
+sem escala de valores,cor,ElephantDream_4K.ppm,17.2564
+sem escala de valores,cor,X_4_2K_24_185_CBR_WB_000.ppm,32.6553
+sem escala de valores,cor,X_5_2K_24_235_CBR_STEM24_000.ppm,34.2962
+sem escala de valores,cor,X_6_2K_24_FULL_CBR_CIRCLE_000.ppm,30.7138
+sem escala de valores,med,693_UNCR-u16be-1x512x512.raw,2.4192
+sem escala de valores,med,MR-SIEMENS-DICOM-WithOverlays-u16be-1x484x484.raw,2.3304
+sem escala de valores,med,MR2_UNCR-u16le-1x1024x1024.raw,4.1034
+sem escala de valores,med,RG1_UNCR-u16be-1x1955x1841.raw,9.2125
+sem escala de valores,med,RG3_UNCR-u16be-1x1760x1760.raw,2.0689
+sem escala de valores,sep,flower.pgm,2.6665
+sem escala de valores,sep,flower_small_d8.pgm,2.7539
+sem escala de valores,sep,sk_brick.pgm,2.5402
+sem escala de valores,sep,sk_camera.pgm,3.5781
+sem escala de valores,sep,sk_cell.pgm,0.8649
+sem escala de valores,sep,sk_coins.pgm,4.4527
+sem escala de valores,sep,sk_grass.pgm,6.2443
+sem escala de valores,sep,sk_gravel.pgm,5.3933
+sem escala de valores,sep,sk_microaneurysms.pgm,2.1838
+sem escala de valores,sep,sk_moon.pgm,1.4114
+sem escala de valores,sep,sk_page.pgm,3.9529
+sem escala de valores,sep,sk_text.pgm,3.9979
+sem escala de valores,sep,ws_cvo9xd_keong_macan_grayscale.pgm,2.9041
+sem escala de valores,sep,flower.ppm,6.0121
+sem escala de valores,sep,sk_astronaut.ppm,9.7118
+sem escala de valores,sep,sk_chelsea.ppm,8.4877
+sem escala de valores,sep,sk_coffee.ppm,10.7971
+sem escala de valores,sep,sk_color.ppm,2.3649
+sem escala de valores,sep,sk_ihc.ppm,8.2971
+sem escala de valores,sep,sk_motorcycle_left.ppm,9.9522
+sem escala de valores,sep,ws_cvo9xd_keong_macan_srgb8.ppm,7.9221
+sem escala de valores,sep,ws_tmshre_riaphotographs_srgb8.ppm,6.2716
+sem escala de valores,sep,ws_u76c0g_bliznaca_srgb8.ppm,7.4849
+sem escala de valores,sep,flower_small_depth10-u16be-1x532x510.raw,2.7555
+sem escala de valores,sep,flower_small_depth12-u16be-1x532x510.raw,2.7592
+sem escala de valores,sep,flower_small_depth14-u16be-1x532x510.raw,2.7629
+sem escala de valores,sep,flower_small_depth16-u16be-1x532x510.raw,2.766
+sem escala dos gradientes (gshift),cad,barbara.pgm,4.2586
+sem escala dos gradientes (gshift),cad,bird.pgm,3.1288
+sem escala dos gradientes (gshift),cad,dewey_defeats_truman.pgm,4.0296
+sem escala dos gradientes (gshift),cad,lena.pgm,4.0501
+sem escala dos gradientes (gshift),cad,sample-1280x853.pgm,4.9615
+sem escala dos gradientes (gshift),cad,sample-1920x1280.pgm,3.3126
+sem escala dos gradientes (gshift),cad,us000029.7.pgm,1.5676
+sem escala dos gradientes (gshift),cad,airplane.ppm,10.6059
+sem escala dos gradientes (gshift),cad,anemone.ppm,12.7891
+sem escala dos gradientes (gshift),cad,arial.ppm,4.4068
+sem escala dos gradientes (gshift),cad,baboon.ppm,17.1993
+sem escala dos gradientes (gshift),cad,bike3.ppm,13.057
+sem escala dos gradientes (gshift),cad,boat.ppm,14.7639
+sem escala dos gradientes (gshift),cad,girl.ppm,10.9334
+sem escala dos gradientes (gshift),cad,house.ppm,11.6107
+sem escala dos gradientes (gshift),cad,lena.ppm,12.5646
+sem escala dos gradientes (gshift),cad,monarch.ppm,8.2896
+sem escala dos gradientes (gshift),cad,peppers.ppm,13.5758
+sem escala dos gradientes (gshift),cad,tulips.ppm,9.3738
+sem escala dos gradientes (gshift),cad,ERIS.2024-01-01T06:15:12.592_u16be-1x2046x2048.raw,12.2185
+sem escala dos gradientes (gshift),cad,int20040906_00421872_img0-u16be-1x4200x2154.raw,6.1901
+sem escala dos gradientes (gshift),cad,jkt19980403_00032950_img0-u16be-1x1124x1124.raw,5.0311
+sem escala dos gradientes (gshift),cad,wht19951018_00166581_img0-u16be-1x1124x1124.raw,4.2662
+sem escala dos gradientes (gshift),sep,flower.pgm,2.6665
+sem escala dos gradientes (gshift),sep,flower_small_d8.pgm,2.7539
+sem escala dos gradientes (gshift),sep,sk_brick.pgm,2.5402
+sem escala dos gradientes (gshift),sep,sk_camera.pgm,3.5781
+sem escala dos gradientes (gshift),sep,sk_cell.pgm,0.8649
+sem escala dos gradientes (gshift),sep,sk_coins.pgm,4.4527
+sem escala dos gradientes (gshift),sep,sk_grass.pgm,6.2443
+sem escala dos gradientes (gshift),sep,sk_gravel.pgm,5.3933
+sem escala dos gradientes (gshift),sep,sk_microaneurysms.pgm,2.1838
+sem escala dos gradientes (gshift),sep,sk_moon.pgm,1.4114
+sem escala dos gradientes (gshift),sep,sk_page.pgm,3.9529
+sem escala dos gradientes (gshift),sep,sk_text.pgm,3.9979
+sem escala dos gradientes (gshift),sep,ws_cvo9xd_keong_macan_grayscale.pgm,2.9041
+sem escala dos gradientes (gshift),sep,flower.ppm,6.0026
+sem escala dos gradientes (gshift),sep,sk_astronaut.ppm,9.7118
+sem escala dos gradientes (gshift),sep,sk_chelsea.ppm,8.4877
+sem escala dos gradientes (gshift),sep,sk_coffee.ppm,10.7971
+sem escala dos gradientes (gshift),sep,sk_color.ppm,2.3649
+sem escala dos gradientes (gshift),sep,sk_ihc.ppm,8.2971
+sem escala dos gradientes (gshift),sep,sk_motorcycle_left.ppm,9.9522
+sem escala dos gradientes (gshift),sep,ws_cvo9xd_keong_macan_srgb8.ppm,7.9221
+sem escala dos gradientes (gshift),sep,ws_tmshre_riaphotographs_srgb8.ppm,6.2716
+sem escala dos gradientes (gshift),sep,ws_u76c0g_bliznaca_srgb8.ppm,7.4849
+sem escala dos gradientes (gshift),sep,flower_small_depth10-u16be-1x532x510.raw,2.7555
+sem escala dos gradientes (gshift),sep,flower_small_depth12-u16be-1x532x510.raw,2.7592
+sem escala dos gradientes (gshift),sep,flower_small_depth14-u16be-1x532x510.raw,2.7629
+sem escala dos gradientes (gshift),sep,flower_small_depth16-u16be-1x532x510.raw,2.7538
+sem escala dos gradientes (gshift),med,693_UNCR-u16be-1x512x512.raw,2.4141
+sem escala dos gradientes (gshift),med,MR-SIEMENS-DICOM-WithOverlays-u16be-1x484x484.raw,2.3276
+sem escala dos gradientes (gshift),med,MR2_UNCR-u16le-1x1024x1024.raw,4.1033
+sem escala dos gradientes (gshift),med,RG1_UNCR-u16be-1x1955x1841.raw,9.2137
+sem escala dos gradientes (gshift),med,RG3_UNCR-u16be-1x1760x1760.raw,2.0678
+sem escala dos gradientes (gshift),cor,ElephantDream_4K.ppm,17.2639
+sem escala dos gradientes (gshift),cor,X_4_2K_24_185_CBR_WB_000.ppm,32.6611
+sem escala dos gradientes (gshift),cor,X_5_2K_24_235_CBR_STEM24_000.ppm,34.3054
+sem escala dos gradientes (gshift),cor,X_6_2K_24_FULL_CBR_CIRCLE_000.ppm,18.6462
+contador so rapido,cad,barbara.pgm,4.2824
+contador so rapido,cad,bird.pgm,3.1489
+contador so rapido,cad,dewey_defeats_truman.pgm,4.0472
+contador so rapido,cad,lena.pgm,4.0732
+contador so rapido,cad,sample-1280x853.pgm,4.9896
+contador so rapido,cad,sample-1920x1280.pgm,3.3235
+contador so rapido,cad,us000029.7.pgm,1.5827
+contador so rapido,cad,airplane.ppm,10.6591
+contador so rapido,cad,anemone.ppm,12.8641
+contador so rapido,cad,arial.ppm,4.5397
+contador so rapido,cad,baboon.ppm,17.3117
+contador so rapido,cad,bike3.ppm,13.132
+contador so rapido,cad,boat.ppm,14.8557
+contador so rapido,cad,girl.ppm,10.9974
+contador so rapido,cad,house.ppm,11.6964
+contador so rapido,cad,lena.ppm,12.6349
+contador so rapido,cad,monarch.ppm,8.3319
+contador so rapido,cad,peppers.ppm,13.6568
+contador so rapido,cad,tulips.ppm,9.4219
+contador so rapido,cad,ERIS.2024-01-01T06:15:12.592_u16be-1x2046x2048.raw,12.2379
+contador so rapido,cad,int20040906_00421872_img0-u16be-1x4200x2154.raw,6.2134
+contador so rapido,cad,jkt19980403_00032950_img0-u16be-1x1124x1124.raw,5.0504
+contador so rapido,cad,wht19951018_00166581_img0-u16be-1x1124x1124.raw,4.2826
+contador so rapido,sdev,text_document.pgm,0.0972
+contador so rapido,sdev,bar_chart.ppm,0.0947
+contador so rapido,sdev,jxl_P3-sRGB-color-bars.ppm,3.2279
+contador so rapido,sdev,line_chart.ppm,0.6485
+contador so rapido,sdev,sk_logo.ppm,3.3401
+contador so rapido,sdev,ui_screenshot.ppm,0.1105
+contador so rapido,sep,flower.pgm,2.6726
+contador so rapido,sep,flower_small_d8.pgm,2.7648
+contador so rapido,sep,sk_brick.pgm,2.5585
+contador so rapido,sep,sk_camera.pgm,3.5996
+contador so rapido,sep,sk_cell.pgm,0.8725
+contador so rapido,sep,sk_coins.pgm,4.482
+contador so rapido,sep,sk_grass.pgm,6.2853
+contador so rapido,sep,sk_gravel.pgm,5.429
+contador so rapido,sep,sk_microaneurysms.pgm,2.2015
+contador so rapido,sep,sk_moon.pgm,1.5135
+contador so rapido,sep,sk_page.pgm,3.9749
+contador so rapido,sep,sk_text.pgm,4.021
+contador so rapido,sep,ws_cvo9xd_keong_macan_grayscale.pgm,2.9237
+contador so rapido,sep,flower.ppm,6.0352
+contador so rapido,sep,sk_astronaut.ppm,9.767
+contador so rapido,sep,sk_chelsea.ppm,8.5366
+contador so rapido,sep,sk_coffee.ppm,10.8625
+contador so rapido,sep,sk_color.ppm,2.3743
+contador so rapido,sep,sk_ihc.ppm,8.334
+contador so rapido,sep,sk_motorcycle_left.ppm,10.0031
+contador so rapido,sep,ws_cvo9xd_keong_macan_srgb8.ppm,7.9726
+contador so rapido,sep,ws_tmshre_riaphotographs_srgb8.ppm,6.3047
+contador so rapido,sep,ws_u76c0g_bliznaca_srgb8.ppm,7.5232
+contador so rapido,sep,flower_small_depth10-u16be-1x532x510.raw,2.7674
+contador so rapido,sep,flower_small_depth12-u16be-1x532x510.raw,2.7728
+contador so rapido,sep,flower_small_depth14-u16be-1x532x510.raw,2.7772
+contador so rapido,sep,flower_small_depth16-u16be-1x532x510.raw,2.7647
+contador so rapido,jpg,flower_q85_gray.pgm,2.4783
+contador so rapido,jpg,Bretagne1.ppm,8.3257
+contador so rapido,jpg,Bretagne2.ppm,7.2176
+contador so rapido,jpg,Cevennes2.ppm,5.4903
+contador so rapido,jpg,bicycles.ppm,6.5165
+contador so rapido,jpg,flower_cropped.ppm,6.6041
+contador so rapido,jpg,flower_q85_420.ppm,5.8157
+contador so rapido,jpg,flower_q85_444.ppm,6.0105
+contador so lento,cad,barbara.pgm,4.2536
+contador so lento,cad,bird.pgm,3.129
+contador so lento,cad,dewey_defeats_truman.pgm,4.0245
+contador so lento,cad,lena.pgm,4.0417
+contador so lento,cad,sample-1280x853.pgm,4.9541
+contador so lento,cad,sample-1920x1280.pgm,3.314
+contador so lento,cad,us000029.7.pgm,1.566
+contador so lento,cad,airplane.ppm,10.591
+contador so lento,cad,anemone.ppm,12.7636
+contador so lento,cad,arial.ppm,4.4687
+contador so lento,cad,baboon.ppm,17.1584
+contador so lento,cad,bike3.ppm,13.0369
+contador so lento,cad,boat.ppm,14.7356
+contador so lento,cad,girl.ppm,10.9106
+contador so lento,cad,house.ppm,11.5857
+contador so lento,cad,lena.ppm,12.5381
+contador so lento,cad,monarch.ppm,8.2766
+contador so lento,cad,peppers.ppm,13.5472
+contador so lento,cad,tulips.ppm,9.3566
+contador so lento,cad,ERIS.2024-01-01T06:15:12.592_u16be-1x2046x2048.raw,12.1997
+contador so lento,cad,int20040906_00421872_img0-u16be-1x4200x2154.raw,6.1782
+contador so lento,cad,jkt19980403_00032950_img0-u16be-1x1124x1124.raw,5.02
+contador so lento,cad,wht19951018_00166581_img0-u16be-1x1124x1124.raw,4.2614
+contador so lento,sdev,text_document.pgm,0.0938
+contador so lento,sdev,bar_chart.ppm,0.0884
+contador so lento,sdev,jxl_P3-sRGB-color-bars.ppm,3.2891
+contador so lento,sdev,line_chart.ppm,0.6454
+contador so lento,sdev,sk_logo.ppm,3.3242
+contador so lento,sdev,ui_screenshot.ppm,0.1061
+contador so lento,sep,flower.pgm,2.6694
+contador so lento,sep,flower_small_d8.pgm,2.7539
+contador so lento,sep,sk_brick.pgm,2.5334
+contador so lento,sep,sk_camera.pgm,3.5735
+contador so lento,sep,sk_cell.pgm,0.8625
+contador so lento,sep,sk_coins.pgm,4.4492
+contador so lento,sep,sk_grass.pgm,6.2261
+contador so lento,sep,sk_gravel.pgm,5.3779
+contador so lento,sep,sk_microaneurysms.pgm,2.1884
+contador so lento,sep,sk_moon.pgm,1.408
+contador so lento,sep,sk_page.pgm,3.9673
+contador so lento,sep,sk_text.pgm,4.0003
+contador so lento,sep,ws_cvo9xd_keong_macan_grayscale.pgm,2.9003
+contador so lento,sep,flower.ppm,6.0191
+contador so lento,sep,sk_astronaut.ppm,9.6942
+contador so lento,sep,sk_chelsea.ppm,8.4774
+contador so lento,sep,sk_coffee.ppm,10.7734
+contador so lento,sep,sk_color.ppm,2.3841
+contador so lento,sep,sk_ihc.ppm,8.2998
+contador so lento,sep,sk_motorcycle_left.ppm,9.9343
+contador so lento,sep,ws_cvo9xd_keong_macan_srgb8.ppm,7.9108
+contador so lento,sep,ws_tmshre_riaphotographs_srgb8.ppm,6.2623
+contador so lento,sep,ws_u76c0g_bliznaca_srgb8.ppm,7.4743
+contador so lento,sep,flower_small_depth10-u16be-1x532x510.raw,2.7547
+contador so lento,sep,flower_small_depth12-u16be-1x532x510.raw,2.7572
+contador so lento,sep,flower_small_depth14-u16be-1x532x510.raw,2.7607
+contador so lento,sep,flower_small_depth16-u16be-1x532x510.raw,2.7538
+contador so lento,jpg,flower_q85_gray.pgm,2.4831
+contador so lento,jpg,Bretagne1.ppm,8.2707
+contador so lento,jpg,Bretagne2.ppm,7.1839
+contador so lento,jpg,Cevennes2.ppm,5.4758
+contador so lento,jpg,bicycles.ppm,6.5011
+contador so lento,jpg,flower_cropped.ppm,6.5838
+contador so lento,jpg,flower_q85_420.ppm,5.8067
+contador so lento,jpg,flower_q85_444.ppm,6.0114
+mantissa sem contexto,cad,barbara.pgm,4.3242
+mantissa sem contexto,cad,bird.pgm,3.1598
+mantissa sem contexto,cad,dewey_defeats_truman.pgm,4.0944
+mantissa sem contexto,cad,lena.pgm,4.1145
+mantissa sem contexto,cad,sample-1280x853.pgm,5.0142
+mantissa sem contexto,cad,sample-1920x1280.pgm,3.3663
+mantissa sem contexto,cad,us000029.7.pgm,1.5839
+mantissa sem contexto,cad,airplane.ppm,10.7875
+mantissa sem contexto,cad,anemone.ppm,12.9543
+mantissa sem contexto,cad,arial.ppm,4.4068
+mantissa sem contexto,cad,baboon.ppm,17.3799
+mantissa sem contexto,cad,bike3.ppm,13.1866
+mantissa sem contexto,cad,boat.ppm,14.9408
+mantissa sem contexto,cad,girl.ppm,11.1051
+mantissa sem contexto,cad,house.ppm,11.8102
+mantissa sem contexto,cad,lena.ppm,12.7639
+mantissa sem contexto,cad,monarch.ppm,8.4654
+mantissa sem contexto,cad,peppers.ppm,13.757
+mantissa sem contexto,cad,tulips.ppm,9.5679
+mantissa sem contexto,cad,ERIS.2024-01-01T06:15:12.592_u16be-1x2046x2048.raw,12.2681
+mantissa sem contexto,cad,int20040906_00421872_img0-u16be-1x4200x2154.raw,6.2545
+mantissa sem contexto,cad,jkt19980403_00032950_img0-u16be-1x1124x1124.raw,5.0989
+mantissa sem contexto,cad,wht19951018_00166581_img0-u16be-1x1124x1124.raw,4.3464
+mantissa sem contexto,sep,flower.pgm,2.7236
+mantissa sem contexto,sep,flower_small_d8.pgm,2.8128
+mantissa sem contexto,sep,sk_brick.pgm,2.5898
+mantissa sem contexto,sep,sk_camera.pgm,3.6261
+mantissa sem contexto,sep,sk_cell.pgm,0.8655
+mantissa sem contexto,sep,sk_coins.pgm,4.5067
+mantissa sem contexto,sep,sk_grass.pgm,6.2969
+mantissa sem contexto,sep,sk_gravel.pgm,5.4514
+mantissa sem contexto,sep,sk_microaneurysms.pgm,2.2407
+mantissa sem contexto,sep,sk_moon.pgm,1.4114
+mantissa sem contexto,sep,sk_page.pgm,3.99
+mantissa sem contexto,sep,sk_text.pgm,4.0541
+mantissa sem contexto,sep,ws_cvo9xd_keong_macan_grayscale.pgm,2.9378
+mantissa sem contexto,sep,flower.ppm,6.1537
+mantissa sem contexto,sep,sk_astronaut.ppm,9.891
+mantissa sem contexto,sep,sk_chelsea.ppm,8.6468
+mantissa sem contexto,sep,sk_coffee.ppm,10.9803
+mantissa sem contexto,sep,sk_color.ppm,2.4009
+mantissa sem contexto,sep,sk_ihc.ppm,8.4836
+mantissa sem contexto,sep,sk_motorcycle_left.ppm,10.1458
+mantissa sem contexto,sep,ws_cvo9xd_keong_macan_srgb8.ppm,8.0451
+mantissa sem contexto,sep,ws_tmshre_riaphotographs_srgb8.ppm,6.402
+mantissa sem contexto,sep,ws_u76c0g_bliznaca_srgb8.ppm,7.6382
+mantissa sem contexto,sep,flower_small_depth10-u16be-1x532x510.raw,2.8144
+mantissa sem contexto,sep,flower_small_depth12-u16be-1x532x510.raw,2.8181
+mantissa sem contexto,sep,flower_small_depth14-u16be-1x532x510.raw,2.8218
+mantissa sem contexto,sep,flower_small_depth16-u16be-1x532x510.raw,2.8127
+mantissa sem contexto,jpg,flower_q85_gray.pgm,2.5219
+mantissa sem contexto,jpg,Bretagne1.ppm,8.4405
+mantissa sem contexto,jpg,Bretagne2.ppm,7.3608
+mantissa sem contexto,jpg,Cevennes2.ppm,5.6058
+mantissa sem contexto,jpg,bicycles.ppm,6.599
+mantissa sem contexto,jpg,flower_cropped.ppm,6.7336
+mantissa sem contexto,jpg,flower_q85_420.ppm,5.9276
+mantissa sem contexto,jpg,flower_q85_444.ppm,6.123
+mantissa sem contexto,med,693_UNCR-u16be-1x512x512.raw,2.4732
+mantissa sem contexto,med,MR-SIEMENS-DICOM-WithOverlays-u16be-1x484x484.raw,2.3675
+mantissa sem contexto,med,MR2_UNCR-u16le-1x1024x1024.raw,4.1517
+mantissa sem contexto,med,RG1_UNCR-u16be-1x1955x1841.raw,9.2672
+mantissa sem contexto,med,RG3_UNCR-u16be-1x1760x1760.raw,2.1089
+sem paleta,kod,01.256.ppm,11.8544
+sem paleta,kod,02.256.ppm,9.865
+sem paleta,kod,03.256.ppm,7.5329
+sem paleta,kod,04.256.ppm,9.7916
+sem paleta,kod,05.256.ppm,12.6464
+sem paleta,kod,06.256.ppm,10.2701
+sem paleta,kod,07.256.ppm,8.4101
+sem paleta,kod,08.256.ppm,13.0485
+sem paleta,kod,09.256.ppm,9.3165
+sem paleta,kod,10.256.ppm,10.3018
+sem paleta,kod,11.256.ppm,9.9312
+sem paleta,kod,12.256.ppm,9.0666
+sem paleta,kod,13.256.ppm,14.0969
+sem paleta,kod,14.256.ppm,11.8762
+sem paleta,kod,15.256.ppm,9.0538
+sem paleta,kod,16.256.ppm,9.375
+sem paleta,kod,17.256.ppm,10.2047
+sem paleta,kod,18.256.ppm,13.075
+sem paleta,kod,19.256.ppm,10.9668
+sem paleta,kod,20.256.ppm,7.8795
+sem paleta,kod,21.256.ppm,11.1545
+sem paleta,kod,22.256.ppm,12.0694
+sem paleta,kod,23.256.ppm,8.3937
+sem paleta,sdev,text_document.pgm,0.094
+sem paleta,sdev,bar_chart.ppm,0.09
+sem paleta,sdev,jxl_P3-sRGB-color-bars.ppm,3.2356
+sem paleta,sdev,line_chart.ppm,0.6418
+sem paleta,sdev,sk_logo.ppm,3.3184
+sem paleta,sdev,ui_screenshot.ppm,0.1066
+sem paleta,stest,sk_chessboard_RGB.pgm,0.0504
+sem paleta,stest,sk_page.pgm,3.9529
+sem paleta,stest,sk_text.pgm,3.9979
+sem paleta,stest,heatmap.ppm,1.0081
+sem paleta,stest,histograms.ppm,0.1517
+sem paleta,stest,jxl_P3-sRGB-color-ring.ppm,3.1729
+sem paleta,stest,jxl_R2020-sRGB-color-bars.ppm,3.199
+sem paleta,stest,jxl_R2020-sRGB-color-ring.ppm,3.2097
+sem paleta,stest,jxl_colorful_chessboards.ppm,0.5819
+sem paleta,stest,jxl_ellipses.ppm,1.1501
+sem paleta,stest,jxl_rgb-to-gbr-test.ppm,1.4481
+sem paleta,stest,pie_chart.ppm,0.4176
+sem paleta,stest,scatter.ppm,0.9746
+sem paleta,stest,spreadsheet.ppm,0.1206
+sem paleta,stest,web_page.ppm,0.1974
+sem paleta,sep,flower.pgm,2.6665
+sem paleta,sep,flower_small_d8.pgm,2.7539
+sem paleta,sep,sk_brick.pgm,2.5402
+sem paleta,sep,sk_camera.pgm,3.5781
+sem paleta,sep,sk_cell.pgm,0.8649
+sem paleta,sep,sk_coins.pgm,4.4527
+sem paleta,sep,sk_grass.pgm,6.2443
+sem paleta,sep,sk_gravel.pgm,5.3933
+sem paleta,sep,sk_microaneurysms.pgm,2.1838
+sem paleta,sep,sk_moon.pgm,1.3909
+sem paleta,sep,sk_page.pgm,3.9529
+sem paleta,sep,sk_text.pgm,3.9979
+sem paleta,sep,ws_cvo9xd_keong_macan_grayscale.pgm,2.9041
+sem paleta,sep,flower.ppm,6.0121
+sem paleta,sep,sk_astronaut.ppm,9.7118
+sem paleta,sep,sk_chelsea.ppm,8.4877
+sem paleta,sep,sk_coffee.ppm,10.7971
+sem paleta,sep,sk_color.ppm,2.3649
+sem paleta,sep,sk_ihc.ppm,8.2971
+sem paleta,sep,sk_motorcycle_left.ppm,9.9522
+sem paleta,sep,ws_cvo9xd_keong_macan_srgb8.ppm,7.9221
+sem paleta,sep,ws_tmshre_riaphotographs_srgb8.ppm,6.2716
+sem paleta,sep,ws_u76c0g_bliznaca_srgb8.ppm,7.4849
+sem paleta,sep,flower_small_depth10-u16be-1x532x510.raw,2.7555
+sem paleta,sep,flower_small_depth12-u16be-1x532x510.raw,2.7592
+sem paleta,sep,flower_small_depth14-u16be-1x532x510.raw,2.7629
+sem paleta,sep,flower_small_depth16-u16be-1x532x510.raw,2.7538
+sem empacotamento,cad,barbara.pgm,4.2586
+sem empacotamento,cad,bird.pgm,3.1283
+sem empacotamento,cad,dewey_defeats_truman.pgm,4.0296
+sem empacotamento,cad,lena.pgm,4.0497
+sem empacotamento,cad,sample-1280x853.pgm,4.9615
+sem empacotamento,cad,sample-1920x1280.pgm,3.3127
+sem empacotamento,cad,us000029.7.pgm,1.5676
+sem empacotamento,cad,airplane.ppm,10.6058
+sem empacotamento,cad,anemone.ppm,12.7891
+sem empacotamento,cad,arial.ppm,4.4068
+sem empacotamento,cad,baboon.ppm,17.1993
+sem empacotamento,cad,bike3.ppm,13.057
+sem empacotamento,cad,boat.ppm,14.7639
+sem empacotamento,cad,girl.ppm,10.9334
+sem empacotamento,cad,house.ppm,11.6107
+sem empacotamento,cad,lena.ppm,12.5646
+sem empacotamento,cad,monarch.ppm,8.2896
+sem empacotamento,cad,peppers.ppm,13.5758
+sem empacotamento,cad,tulips.ppm,9.3738
+sem empacotamento,cad,ERIS.2024-01-01T06:15:12.592_u16be-1x2046x2048.raw,12.2168
+sem empacotamento,cad,int20040906_00421872_img0-u16be-1x4200x2154.raw,6.1944
+sem empacotamento,cad,jkt19980403_00032950_img0-u16be-1x1124x1124.raw,5.0484
+sem empacotamento,cad,wht19951018_00166581_img0-u16be-1x1124x1124.raw,4.2673
+sem empacotamento,sep,flower.pgm,2.6665
+sem empacotamento,sep,flower_small_d8.pgm,2.7539
+sem empacotamento,sep,sk_brick.pgm,2.5402
+sem empacotamento,sep,sk_camera.pgm,3.5781
+sem empacotamento,sep,sk_cell.pgm,0.8649
+sem empacotamento,sep,sk_coins.pgm,4.4521
+sem empacotamento,sep,sk_grass.pgm,6.2441
+sem empacotamento,sep,sk_gravel.pgm,5.3928
+sem empacotamento,sep,sk_microaneurysms.pgm,2.6321
+sem empacotamento,sep,sk_moon.pgm,1.4114
+sem empacotamento,sep,sk_page.pgm,3.9527
+sem empacotamento,sep,sk_text.pgm,3.9965
+sem empacotamento,sep,ws_cvo9xd_keong_macan_grayscale.pgm,2.9041
+sem empacotamento,sep,flower.ppm,6.0121
+sem empacotamento,sep,sk_astronaut.ppm,9.7118
+sem empacotamento,sep,sk_chelsea.ppm,8.4877
+sem empacotamento,sep,sk_coffee.ppm,10.7971
+sem empacotamento,sep,sk_color.ppm,2.3649
+sem empacotamento,sep,sk_ihc.ppm,8.2971
+sem empacotamento,sep,sk_motorcycle_left.ppm,9.9522
+sem empacotamento,sep,ws_cvo9xd_keong_macan_srgb8.ppm,7.9221
+sem empacotamento,sep,ws_tmshre_riaphotographs_srgb8.ppm,6.2716
+sem empacotamento,sep,ws_u76c0g_bliznaca_srgb8.ppm,7.4849
+sem empacotamento,sep,flower_small_depth10-u16be-1x532x510.raw,3.6005
+sem empacotamento,sep,flower_small_depth12-u16be-1x532x510.raw,3.6009
+sem empacotamento,sep,flower_small_depth14-u16be-1x532x510.raw,3.6009
+sem empacotamento,sep,flower_small_depth16-u16be-1x532x510.raw,2.7538
+sem empacotamento,med,693_UNCR-u16be-1x512x512.raw,2.9013
+sem empacotamento,med,MR-SIEMENS-DICOM-WithOverlays-u16be-1x484x484.raw,2.3271
+sem empacotamento,med,MR2_UNCR-u16le-1x1024x1024.raw,4.1032
+sem empacotamento,med,RG1_UNCR-u16be-1x1955x1841.raw,9.213
+sem empacotamento,med,RG3_UNCR-u16be-1x1760x1760.raw,2.0689
+"transformada fixa G,R-G,B-G",cad,barbara.pgm,4.2586
+"transformada fixa G,R-G,B-G",cad,bird.pgm,3.1288
+"transformada fixa G,R-G,B-G",cad,dewey_defeats_truman.pgm,4.0296
+"transformada fixa G,R-G,B-G",cad,lena.pgm,4.0501
+"transformada fixa G,R-G,B-G",cad,sample-1280x853.pgm,4.9615
+"transformada fixa G,R-G,B-G",cad,sample-1920x1280.pgm,3.3126
+"transformada fixa G,R-G,B-G",cad,us000029.7.pgm,1.5676
+"transformada fixa G,R-G,B-G",cad,airplane.ppm,10.7267
+"transformada fixa G,R-G,B-G",cad,anemone.ppm,13.0945
+"transformada fixa G,R-G,B-G",cad,arial.ppm,4.4068
+"transformada fixa G,R-G,B-G",cad,baboon.ppm,17.3893
+"transformada fixa G,R-G,B-G",cad,bike3.ppm,13.6909
+"transformada fixa G,R-G,B-G",cad,boat.ppm,15.1693
+"transformada fixa G,R-G,B-G",cad,girl.ppm,12.4344
+"transformada fixa G,R-G,B-G",cad,house.ppm,11.8654
+"transformada fixa G,R-G,B-G",cad,lena.ppm,12.9799
+"transformada fixa G,R-G,B-G",cad,monarch.ppm,8.3422
+"transformada fixa G,R-G,B-G",cad,peppers.ppm,13.9626
+"transformada fixa G,R-G,B-G",cad,tulips.ppm,9.4332
+"transformada fixa G,R-G,B-G",cad,ERIS.2024-01-01T06:15:12.592_u16be-1x2046x2048.raw,12.2151
+"transformada fixa G,R-G,B-G",cad,int20040906_00421872_img0-u16be-1x4200x2154.raw,6.1868
+"transformada fixa G,R-G,B-G",cad,jkt19980403_00032950_img0-u16be-1x1124x1124.raw,5.0293
+"transformada fixa G,R-G,B-G",cad,wht19951018_00166581_img0-u16be-1x1124x1124.raw,4.2677
+"transformada fixa G,R-G,B-G",sep,flower.pgm,2.6665
+"transformada fixa G,R-G,B-G",sep,flower_small_d8.pgm,2.7539
+"transformada fixa G,R-G,B-G",sep,sk_brick.pgm,2.5402
+"transformada fixa G,R-G,B-G",sep,sk_camera.pgm,3.5781
+"transformada fixa G,R-G,B-G",sep,sk_cell.pgm,0.8649
+"transformada fixa G,R-G,B-G",sep,sk_coins.pgm,4.4527
+"transformada fixa G,R-G,B-G",sep,sk_grass.pgm,6.2443
+"transformada fixa G,R-G,B-G",sep,sk_gravel.pgm,5.3933
+"transformada fixa G,R-G,B-G",sep,sk_microaneurysms.pgm,2.1838
+"transformada fixa G,R-G,B-G",sep,sk_moon.pgm,1.4114
+"transformada fixa G,R-G,B-G",sep,sk_page.pgm,3.9529
+"transformada fixa G,R-G,B-G",sep,sk_text.pgm,3.9979
+"transformada fixa G,R-G,B-G",sep,ws_cvo9xd_keong_macan_grayscale.pgm,2.9041
+"transformada fixa G,R-G,B-G",sep,flower.ppm,6.0634
+"transformada fixa G,R-G,B-G",sep,sk_astronaut.ppm,9.7147
+"transformada fixa G,R-G,B-G",sep,sk_chelsea.ppm,8.5565
+"transformada fixa G,R-G,B-G",sep,sk_coffee.ppm,10.8607
+"transformada fixa G,R-G,B-G",sep,sk_color.ppm,2.8855
+"transformada fixa G,R-G,B-G",sep,sk_ihc.ppm,8.3164
+"transformada fixa G,R-G,B-G",sep,sk_motorcycle_left.ppm,10.0104
+"transformada fixa G,R-G,B-G",sep,ws_cvo9xd_keong_macan_srgb8.ppm,7.9798
+"transformada fixa G,R-G,B-G",sep,ws_tmshre_riaphotographs_srgb8.ppm,6.666
+"transformada fixa G,R-G,B-G",sep,ws_u76c0g_bliznaca_srgb8.ppm,7.5961
+"transformada fixa G,R-G,B-G",sep,flower_small_depth10-u16be-1x532x510.raw,2.7555
+"transformada fixa G,R-G,B-G",sep,flower_small_depth12-u16be-1x532x510.raw,2.7592
+"transformada fixa G,R-G,B-G",sep,flower_small_depth14-u16be-1x532x510.raw,2.7629
+"transformada fixa G,R-G,B-G",sep,flower_small_depth16-u16be-1x532x510.raw,2.7538
+"transformada fixa G,R-G,B-G",jpg,flower_q85_gray.pgm,2.4744
+"transformada fixa G,R-G,B-G",jpg,Bretagne1.ppm,8.2818
+"transformada fixa G,R-G,B-G",jpg,Bretagne2.ppm,7.2449
+"transformada fixa G,R-G,B-G",jpg,Cevennes2.ppm,5.5249
+"transformada fixa G,R-G,B-G",jpg,bicycles.ppm,6.5134
+"transformada fixa G,R-G,B-G",jpg,flower_cropped.ppm,6.6481
+"transformada fixa G,R-G,B-G",jpg,flower_q85_420.ppm,5.8531
+"transformada fixa G,R-G,B-G",jpg,flower_q85_444.ppm,6.0548
+"transformada fixa G,R-G,B-G",stest,sk_chessboard_RGB.pgm,0.0504
+"transformada fixa G,R-G,B-G",stest,sk_page.pgm,3.9529
+"transformada fixa G,R-G,B-G",stest,sk_text.pgm,3.9979
+"transformada fixa G,R-G,B-G",stest,heatmap.ppm,1.1373
+"transformada fixa G,R-G,B-G",stest,histograms.ppm,0.1536
+"transformada fixa G,R-G,B-G",stest,jxl_P3-sRGB-color-ring.ppm,3.355
+"transformada fixa G,R-G,B-G",stest,jxl_R2020-sRGB-color-bars.ppm,3.5649
+"transformada fixa G,R-G,B-G",stest,jxl_R2020-sRGB-color-ring.ppm,3.4603
+"transformada fixa G,R-G,B-G",stest,jxl_colorful_chessboards.ppm,0.622
+"transformada fixa G,R-G,B-G",stest,jxl_ellipses.ppm,1.1501
+"transformada fixa G,R-G,B-G",stest,jxl_rgb-to-gbr-test.ppm,1.7212
+"transformada fixa G,R-G,B-G",stest,pie_chart.ppm,0.4146
+"transformada fixa G,R-G,B-G",stest,scatter.ppm,1.0144
+"transformada fixa G,R-G,B-G",stest,spreadsheet.ppm,0.1206
+"transformada fixa G,R-G,B-G",stest,web_page.ppm,0.1974
+"transformada fixa G,R-G,B-G",cor,ElephantDream_4K.ppm,17.2781
+"transformada fixa G,R-G,B-G",cor,X_4_2K_24_185_CBR_WB_000.ppm,32.7997
+"transformada fixa G,R-G,B-G",cor,X_5_2K_24_235_CBR_STEM24_000.ppm,34.2962
+"transformada fixa G,R-G,B-G",cor,X_6_2K_24_FULL_CBR_CIRCLE_000.ppm,18.6404
+sem transformada (RGB),cad,barbara.pgm,4.2586
+sem transformada (RGB),cad,bird.pgm,3.1288
+sem transformada (RGB),cad,dewey_defeats_truman.pgm,4.0296
+sem transformada (RGB),cad,lena.pgm,4.0501
+sem transformada (RGB),cad,sample-1280x853.pgm,4.9615
+sem transformada (RGB),cad,sample-1920x1280.pgm,3.3126
+sem transformada (RGB),cad,us000029.7.pgm,1.5676
+sem transformada (RGB),cad,airplane.ppm,10.5853
+sem transformada (RGB),cad,anemone.ppm,12.7891
+sem transformada (RGB),cad,arial.ppm,4.4068
+sem transformada (RGB),cad,baboon.ppm,17.1993
+sem transformada (RGB),cad,bike3.ppm,13.057
+sem transformada (RGB),cad,boat.ppm,14.7639
+sem transformada (RGB),cad,girl.ppm,10.9334
+sem transformada (RGB),cad,house.ppm,11.6107
+sem transformada (RGB),cad,lena.ppm,12.5646
+sem transformada (RGB),cad,monarch.ppm,8.9976
+sem transformada (RGB),cad,peppers.ppm,13.5758
+sem transformada (RGB),cad,tulips.ppm,10.0209
+sem transformada (RGB),cad,ERIS.2024-01-01T06:15:12.592_u16be-1x2046x2048.raw,12.2151
+sem transformada (RGB),cad,int20040906_00421872_img0-u16be-1x4200x2154.raw,6.1868
+sem transformada (RGB),cad,jkt19980403_00032950_img0-u16be-1x1124x1124.raw,5.0293
+sem transformada (RGB),cad,wht19951018_00166581_img0-u16be-1x1124x1124.raw,4.2677
+sem transformada (RGB),sep,flower.pgm,2.6665
+sem transformada (RGB),sep,flower_small_d8.pgm,2.7539
+sem transformada (RGB),sep,sk_brick.pgm,2.5402
+sem transformada (RGB),sep,sk_camera.pgm,3.5781
+sem transformada (RGB),sep,sk_cell.pgm,0.8649
+sem transformada (RGB),sep,sk_coins.pgm,4.4527
+sem transformada (RGB),sep,sk_grass.pgm,6.2443
+sem transformada (RGB),sep,sk_gravel.pgm,5.3933
+sem transformada (RGB),sep,sk_microaneurysms.pgm,2.1838
+sem transformada (RGB),sep,sk_moon.pgm,1.4114
+sem transformada (RGB),sep,sk_page.pgm,3.9529
+sem transformada (RGB),sep,sk_text.pgm,3.9979
+sem transformada (RGB),sep,ws_cvo9xd_keong_macan_grayscale.pgm,2.9041
+sem transformada (RGB),sep,flower.ppm,6.504
+sem transformada (RGB),sep,sk_astronaut.ppm,9.8586
+sem transformada (RGB),sep,sk_chelsea.ppm,9.0815
+sem transformada (RGB),sep,sk_coffee.ppm,11.0262
+sem transformada (RGB),sep,sk_color.ppm,2.3649
+sem transformada (RGB),sep,sk_ihc.ppm,9.2662
+sem transformada (RGB),sep,sk_motorcycle_left.ppm,10.2237
+sem transformada (RGB),sep,ws_cvo9xd_keong_macan_srgb8.ppm,7.9421
+sem transformada (RGB),sep,ws_tmshre_riaphotographs_srgb8.ppm,6.2716
+sem transformada (RGB),sep,ws_u76c0g_bliznaca_srgb8.ppm,7.5007
+sem transformada (RGB),sep,flower_small_depth10-u16be-1x532x510.raw,2.7555
+sem transformada (RGB),sep,flower_small_depth12-u16be-1x532x510.raw,2.7592
+sem transformada (RGB),sep,flower_small_depth14-u16be-1x532x510.raw,2.7629
+sem transformada (RGB),sep,flower_small_depth16-u16be-1x532x510.raw,2.7538
+sem transformada (RGB),jpg,flower_q85_gray.pgm,2.4744
+sem transformada (RGB),jpg,Bretagne1.ppm,8.5865
+sem transformada (RGB),jpg,Bretagne2.ppm,8.002
+sem transformada (RGB),jpg,Cevennes2.ppm,5.4799
+sem transformada (RGB),jpg,bicycles.ppm,7.2409
+sem transformada (RGB),jpg,flower_cropped.ppm,7.0798
+sem transformada (RGB),jpg,flower_q85_420.ppm,6.2942
+sem transformada (RGB),jpg,flower_q85_444.ppm,6.4488
+sem transformada (RGB),stest,sk_chessboard_RGB.pgm,0.0504
+sem transformada (RGB),stest,sk_page.pgm,3.9529
+sem transformada (RGB),stest,sk_text.pgm,3.9979
+sem transformada (RGB),stest,heatmap.ppm,1.0081
+sem transformada (RGB),stest,histograms.ppm,0.1636
+sem transformada (RGB),stest,jxl_P3-sRGB-color-ring.ppm,3.1729
+sem transformada (RGB),stest,jxl_R2020-sRGB-color-bars.ppm,3.199
+sem transformada (RGB),stest,jxl_R2020-sRGB-color-ring.ppm,3.2097
+sem transformada (RGB),stest,jxl_colorful_chessboards.ppm,0.5819
+sem transformada (RGB),stest,jxl_ellipses.ppm,1.1746
+sem transformada (RGB),stest,jxl_rgb-to-gbr-test.ppm,1.4481
+sem transformada (RGB),stest,pie_chart.ppm,0.4176
+sem transformada (RGB),stest,scatter.ppm,0.9746
+sem transformada (RGB),stest,spreadsheet.ppm,0.1558
+sem transformada (RGB),stest,web_page.ppm,0.2136
+atividade so gradientes,cad,barbara.pgm,4.2617
+atividade so gradientes,cad,bird.pgm,3.1424
+atividade so gradientes,cad,dewey_defeats_truman.pgm,4.0349
+atividade so gradientes,cad,lena.pgm,4.0544
+atividade so gradientes,cad,sample-1280x853.pgm,4.9696
+atividade so gradientes,cad,sample-1920x1280.pgm,3.3241
+atividade so gradientes,cad,us000029.7.pgm,1.5759
+atividade so gradientes,cad,airplane.ppm,10.616
+atividade so gradientes,cad,anemone.ppm,12.8027
+atividade so gradientes,cad,arial.ppm,4.4068
+atividade so gradientes,cad,baboon.ppm,17.2151
+atividade so gradientes,cad,bike3.ppm,12.9543
+atividade so gradientes,cad,boat.ppm,14.792
+atividade so gradientes,cad,girl.ppm,10.9449
+atividade so gradientes,cad,house.ppm,11.6353
+atividade so gradientes,cad,lena.ppm,12.58
+atividade so gradientes,cad,monarch.ppm,8.3113
+atividade so gradientes,cad,peppers.ppm,13.5748
+atividade so gradientes,cad,tulips.ppm,9.3973
+atividade so gradientes,cad,ERIS.2024-01-01T06:15:12.592_u16be-1x2046x2048.raw,12.225
+atividade so gradientes,cad,int20040906_00421872_img0-u16be-1x4200x2154.raw,6.1924
+atividade so gradientes,cad,jkt19980403_00032950_img0-u16be-1x1124x1124.raw,5.0511
+atividade so gradientes,cad,wht19951018_00166581_img0-u16be-1x1124x1124.raw,4.2777
+atividade so gradientes,sdev,text_document.pgm,0.0945
+atividade so gradientes,sdev,bar_chart.ppm,0.0891
+atividade so gradientes,sdev,jxl_P3-sRGB-color-bars.ppm,3.2356
+atividade so gradientes,sdev,line_chart.ppm,0.6427
+atividade so gradientes,sdev,sk_logo.ppm,3.3433
+atividade so gradientes,sdev,ui_screenshot.ppm,0.1061
+atividade so gradientes,sep,flower.pgm,2.6726
+atividade so gradientes,sep,flower_small_d8.pgm,2.7596
+atividade so gradientes,sep,sk_brick.pgm,2.5448
+atividade so gradientes,sep,sk_camera.pgm,3.5837
+atividade so gradientes,sep,sk_cell.pgm,0.8664
+atividade so gradientes,sep,sk_coins.pgm,4.464
+atividade so gradientes,sep,sk_grass.pgm,6.2459
+atividade so gradientes,sep,sk_gravel.pgm,5.3969
+atividade so gradientes,sep,sk_microaneurysms.pgm,2.1807
+atividade so gradientes,sep,sk_moon.pgm,1.4114
+atividade so gradientes,sep,sk_page.pgm,3.9673
+atividade so gradientes,sep,sk_text.pgm,4.0089
+atividade so gradientes,sep,ws_cvo9xd_keong_macan_grayscale.pgm,2.9091
+atividade so gradientes,sep,flower.ppm,6.0122
+atividade so gradientes,sep,sk_astronaut.ppm,9.7404
+atividade so gradientes,sep,sk_chelsea.ppm,8.5061
+atividade so gradientes,sep,sk_coffee.ppm,10.8449
+atividade so gradientes,sep,sk_color.ppm,2.3674
+atividade so gradientes,sep,sk_ihc.ppm,8.3008
+atividade so gradientes,sep,sk_motorcycle_left.ppm,9.9889
+atividade so gradientes,sep,ws_cvo9xd_keong_macan_srgb8.ppm,7.9629
+atividade so gradientes,sep,ws_tmshre_riaphotographs_srgb8.ppm,6.2844
+atividade so gradientes,sep,ws_u76c0g_bliznaca_srgb8.ppm,7.5228
+atividade so gradientes,sep,flower_small_depth10-u16be-1x532x510.raw,2.7612
+atividade so gradientes,sep,flower_small_depth12-u16be-1x532x510.raw,2.7649
+atividade so gradientes,sep,flower_small_depth14-u16be-1x532x510.raw,2.7686
+atividade so gradientes,sep,flower_small_depth16-u16be-1x532x510.raw,2.7595
+atividade so gradientes,jpg,flower_q85_gray.pgm,2.4804
+atividade so gradientes,jpg,Bretagne1.ppm,8.3028
+atividade so gradientes,jpg,Bretagne2.ppm,7.1945
+atividade so gradientes,jpg,Cevennes2.ppm,5.4934
+atividade so gradientes,jpg,bicycles.ppm,6.4738
+atividade so gradientes,jpg,flower_cropped.ppm,6.5855
+atividade so gradientes,jpg,flower_q85_420.ppm,5.7969
+atividade so gradientes,jpg,flower_q85_444.ppm,5.999
