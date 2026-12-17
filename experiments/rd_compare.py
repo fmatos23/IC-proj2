@@ -24,7 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BIN = os.path.join(ROOT, "bin")
 TARGETS = [0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0]
 OUR_Q = [1, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 90]
-JPEG_Q = [2, 5, 10, 20, 30, 40, 50, 60, 70, 80, 85, 90, 95, 98]
+JPEG_Q = [2, 5, 10, 20, 30, 40, 50, 60, 70, 80, 85, 90, 95, 98, 100]
 JP2_RATIO = [2.5, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96]
 
 
@@ -44,9 +44,10 @@ def run_ours(path, q, tmp, opts):
     return os.path.getsize(c) * 8, load(d)
 
 
-def run_jpeg(path, q, tmp, _):
+def run_jpeg(path, q, tmp, sample):
     c, d = os.path.join(tmp, "x.jpg"), os.path.join(tmp, "x" + os.path.splitext(path)[1])
-    subprocess.run(["cjpeg", "-quality", str(q), "-optimize", "-outfile", c, path], check=True)
+    subprocess.run(["cjpeg", "-quality", str(q), "-sample", sample, "-optimize", "-outfile", c, path], check=True,
+                   stderr=subprocess.DEVNULL)
     subprocess.run(["djpeg", "-pnm", "-outfile", d, c], check=True)
     return os.path.getsize(c) * 8, load(d)
 
@@ -74,7 +75,11 @@ def main(args):
     if not variants:
         variants = [""]
     codecs = [(f"ours {v}".strip(), run_ours, OUR_Q, v) for v in variants]
-    codecs += [("jpeg", run_jpeg, JPEG_Q, None), ("jpeg2000", run_jp2, JP2_RATIO, None)]
+    # cjpeg halves the chroma resolution by default (4:2:0), which lowers its
+    # PSNR except at low rates: for colour images both modes are measured.
+    colour = load(args[0]).ndim == 3
+    codecs += [("jpeg 4:2:0", run_jpeg, JPEG_Q, "2x2")] if colour else []
+    codecs += [("jpeg 4:4:4" if colour else "jpeg", run_jpeg, JPEG_Q, "1x1"), ("jpeg2000", run_jp2, JP2_RATIO, None)]
 
     curves = {name: {} for name, *_ in codecs}
     with tempfile.TemporaryDirectory() as tmp:

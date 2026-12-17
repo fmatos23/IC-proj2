@@ -28,7 +28,7 @@ interpolação linear de cada curva; JPEG = libjpeg-turbo `cjpeg -optimize`; JPE
 | 3.0 | 48.38 | **48.56** | 48.14 | 47.47 |
 
 r = 0.4 ganha ~0.4 dB a todas as taxas (escolhido como valor por defeito). Com r = 0.4 o codec
-fica acima do JPEG 2000 a partir de ~0.75 bpp.
+fica acima do JPEG 2000 a partir de ~1 bpp.
 
 ## 3. Cores: transformada RGB→YCbCr e passo dos canais de cor (`-chroma f`)
 
@@ -54,14 +54,18 @@ melhor para o PSNR em RGB.
 
 ## 4. Versão final (r = 0.4, YCbCr, f = 1), cores, 24 imagens
 
-| bpp | nosso | jpeg | jpeg2000 |
-|---|---|---|---|
-| 0.5 | 30.88 | 29.73 | 31.67 |
-| 0.75 | 33.11 | 31.54 | 33.67 |
-| 1.0 | 34.87 | 32.90 | 35.26 |
-| 1.5 | 37.61 | 35.08 | 37.69 |
-| 2.0 | 39.75 | 36.82 | 39.56 |
-| 3.0 | 43.17 | 39.61 | 42.41 |
+| bpp | nosso | jpeg 4:2:0 | jpeg 4:4:4 | jpeg2000 |
+|---|---|---|---|---|
+| 0.5 (22 imagens) | 31.43 | 30.25 | 30.08 | 32.21 |
+| 0.75 | 33.11 | 31.54 | 31.49 | 33.67 |
+| 1.0 | 34.87 | 32.90 | 32.89 | 35.26 |
+| 1.5 | 37.61 | 35.08 | 35.05 | 37.69 |
+| 2.0 | 39.75 | 36.82 | 36.79 | 39.56 |
+| 3.0 | 43.17 | 39.61 | 39.64 | 42.41 |
+
+O `cjpeg` usa 4:2:0 por omissão (as tabelas da secção 3 também). Nas Kodak os dois modos são
+equivalentes; nas 12 PPM da cadeira o 4:4:4 é melhor a partir de 0.5 bpp (1 bpp: nosso 31.29,
+4:2:0 29.30, 4:4:4 30.05). Curvas: `results/lossy_rd_kodak.json`, `experiments/plot_rd.py`.
 
 ## 5. Tempo e memória (`/usr/bin/time`, q = 50)
 
