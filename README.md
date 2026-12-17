@@ -204,6 +204,48 @@ python3 scripts/get_jpeg_images.py /tmp/holdout /tmp/more /tmp/jpg
 python3 scripts/benchmark_sota.py --codecs ours --merge results/sota_<host>.csv --tag ours
 ```
 
+## Part III: lossy codec
+
+```sh
+bin/img_lossy_enc [-v] [-q quality] input_img compressed_file                                    # PGM / PPM
+bin/img_lossy_enc [-v] [-q quality] -rows n -cols n [-bpp 16] [-be|-le] input_img compressed_file # RAW
+bin/img_lossy_dec [-v] compressed_file output_img
+```
+
+`-q` is an integer from 1 (smallest files) to 100 (best quality); default 75.
+The decoder writes an image in the same format as the input (RAW, PGM or PPM,
+same bit depth and byte order). `-v` prints the quantization step, the bits
+per pixel and the time. Example:
+
+```sh
+bin/img_lossy_enc -q 50 imgs-ppm/peppers.ppm peppers.icy
+bin/img_lossy_dec peppers.icy peppers_q50.ppm
+bin/img_cmp imgs-ppm/peppers.ppm peppers_q50.ppm      # maximum error and PSNR
+```
+
+How it works (`src/lossy/dct_codec.{hpp,cpp}`):
+- colour images: RGB → YCbCr (same step for the three channels: best PSNR);
+- 8×8 blocks, orthonormal 2-D DCT;
+- uniform quantization of every coefficient with one step per image,
+  `step = 0.5 · 2^((100 − q)/12) · (maxval + 1)/256` (12 quality points double
+  the step, about −6 dB), rounding offset 0.4 (+0.4 dB over plain rounding);
+- zigzag scan, position of the last non-zero coefficient, DC coded as the
+  difference to the block on the left; all decisions coded with the adaptive
+  binary arithmetic coder of Part II.
+
+The encoder options `-nocolor`, `-chroma f`, `-round r` and `-step s` exist
+only for the experiments that justify these choices
+(`experiments/lossy_methods.py`: DPCM vs DCT vs wavelet;
+`experiments/rd_compare.py`: rate-distortion curves against JPEG and
+JPEG 2000; `experiments/lossy_speed.py`: time and memory against JPEG,
+JPEG 2000 and JPEG-XL at the same rate). Results: `results/lossy_*.md`.
+
+Note: at the very top of the scale (q ≈ 95–100) the lossless codec gives
+smaller files, and exact ones (e.g. `lena.pgm` at q = 100: 177 631 bytes and
+PSNR 78 dB, against 132 715 bytes lossless). The lossy codec could switch to the
+lossless one there, but it was kept separate on purpose so that each codec's
+performance is assessed on its own.
+
 ## Repository layout
 
 ```
@@ -213,6 +255,9 @@ src/img_quant.cpp            Part I.2
 src/img_cmp.cpp              Part I.3
 src/lossless/                Part II codec (shared by encoder and decoder)
 src/img_lossless_{enc,dec}.cpp  Part II programs
+src/lossy/                   Part III codec (DCT 8x8)
+src/img_lossy_{enc,dec}.cpp  Part III programs
+experiments/                 Part III experiments (methods, rate-distortion, time and memory)
 scripts/img_hist_plot.py     plotting helper called by img_hist (copied to bin/)
 tests/run_tests.sh           sanity tests (make test)
 tests/make_special_images.py special-case files for the lossless tests

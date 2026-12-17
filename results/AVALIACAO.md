@@ -168,7 +168,7 @@ modelo também nos bits de classe (+0,15% de ganho por ~10% de tempo).
 
 ## 4d. Benchmark final no PC do Duarte (imagens da cadeira)
 
-> Medido **antes** da simplificação da secção 4f; a repetir no PC.
+> Medido **antes** da simplificação da secção 4f. Os números finais do codec simplificado estão em `results/sota_final_*` (medidos na VM; mesmos bpp em qualquer máquina, o codec é determinístico).
 
 `results/sota_pc-do-duarte.md`: AMD Ryzen 7 6800H (16 threads), Ubuntu 24.04, cjxl 0.7.0, CharLS 2.4.2.
 Versão final do codec (com a alteração da secção 4e). 598 medições, todas sem perdas.

@@ -226,6 +226,8 @@ RAW 16: 7.231 → 7.064 bpp (o maior ganho isolado veio da escala dos gradientes
 - **4.2 Decisões de desenho, cada uma justificada com experiências:** transformada (DCT por blocos, wavelet, ou predição com quantização near-lossless), subamostragem de croma, quantização (passo, zona morta), codificação entrópica.
 - **4.3 Curvas taxa-distorção:** PSNR vs bpp para várias imagens.
 - **4.4 Comparação:** com JPEG, JPEG 2000, JPEG-XL (e WebP/AVIF, se houver tempo). Curvas taxa-distorção sobrepostas, tempo e memória.
+- **Tempo e memória à mesma taxa** (`results/lossy_speed_memory.md`, 19 imagens da cadeira; JPEG, JPEG 2000 e JPEG-XL e7 ajustados à taxa do nosso `-q`): o nosso codec tem o **melhor PSNR** nos 4 pontos medidos (por exemplo, cores a 3,1 bpp: 37,1 dB contra 36,9 do JPEG 2000, 35,6 do JPEG-XL e 32,7 do JPEG). É **2,5–4× mais rápido a codificar e 2× a descodificar do que o JPEG 2000**, 2–7× mais rápido a codificar do que o JPEG-XL e descodifica a um ritmo parecido (0,7–1,4×); o **JPEG é 5–8× mais rápido** do que o nosso e usa muito menos memória (2–7 MB contra 26–49 MB do nosso; JPEG 2000 15–23 MB; JPEG-XL 23–119 MB).
+- **4.5 Limitação no topo da escala:** com `-q` ≈ 95–100 o codec sem perdas dá ficheiros mais pequenos e exatos (`lena.pgm` com q = 100: 177 631 bytes e 78 dB; sem perdas: 132 715 bytes). Razão: em q = 100 o passo é 0,5, mais fino do que os próprios pixels, e o codificador dos coeficientes DCT é mais simples do que o do codec sem perdas. Poderíamos fazer o `img_lossy_enc` usar o codec sem perdas nesse caso (pouco código), mas não o fizemos de propósito: o objetivo é avaliar o desempenho de cada codec por si.
 
 ### 5. Conclusões
 - Resumo dos resultados, limitações e trabalho futuro.
